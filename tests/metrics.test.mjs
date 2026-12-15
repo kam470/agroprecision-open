@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { summarize, toCsv } from '../src/metrics.mjs';
+const flock={initialBirds:10,initialAge:7,initialWeightG:200};
+const day=(age,weightG,feedKg,deaths=0)=>({age,weightG,feedKg,deaths});
+test('initial baseline',()=>{const m=summarize(flock);assert.equal(m.birds,10);assert.equal(m.biomassKg,2);assert.equal(m.apparentFcr,null);});
+test('daily and cumulative indicators',()=>{const m=summarize(flock,[day(9,300,0.6),day(8,250,0.5)]);assert.equal(m.feedKg,1.1);assert.equal(m.biomassKg,3);assert.equal(m.avgDailyGainG,50);assert.equal(m.apparentFcr,1.1);});
+test('mortality and net live biomass',()=>{const m=summarize(flock,[day(8,300,0.7,1)]);assert.equal(m.birds,9);assert.equal(m.mortalityPct,10);assert.ok(Math.abs(m.netBiomassGainKg-0.7)<1e-10);assert.ok(Math.abs(m.apparentFcr-1)<1e-10);});
+test('missing day prevents conversion',()=>{const m=summarize(flock,[day(9,300,1)]);assert.equal(m.missingDays,1);assert.equal(m.apparentFcr,null);});
+test('missing final weight prevents weight-dependent metrics',()=>{const m=summarize(flock,[day(8,null,0.5)]);assert.equal(m.weightG,null);assert.equal(m.biomassKg,null);assert.equal(m.avgDailyGainG,null);});
+test('invalid records rejected',()=>{assert.throws(()=>summarize(flock,[day(8,250,1,11)]));assert.throws(()=>summarize(flock,[day(8,250,-1)]));assert.throws(()=>summarize(flock,[day(8,250,1),day(8,250,1)]));assert.throws(()=>summarize(flock,[day(7,250,1)]));});
+test('all birds lost',()=>{const m=summarize(flock,[day(8,null,0.3,10)]);assert.equal(m.birds,0);assert.equal(m.biomassKg,0);assert.equal(m.mortalityPct,100);assert.equal(m.apparentFcr,null);assert.throws(()=>summarize(flock,[day(8,250,1,10)]));});
+test('CSV sorted and preserves missing weights',()=>{assert.equal(toCsv([day(9,null,0.6),day(8,250,0.5)]),'edad_dias,peso_promedio_g,alimento_consumido_kg,bajas\n8,250,0.5,0\n9,,0.6,0\n');});

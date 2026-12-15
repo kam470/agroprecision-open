@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgroPrecision Open | Avicultura</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header><div class="shell"><p class="eyebrow">AGROPRECISION OPEN / v0.1.0</p><h1>Registro avícola</h1><p>Control productivo local para lotes de pollos de engorde.</p></div></header>
+<main class="shell">
+  <p class="notice">Prototipo. Los datos se guardan en este navegador, no en un servidor. Exporta tus registros para conservar una copia.</p>
+  <section><h2>1. Configurar lote</h2><form id="setup" class="fields">
+    <label>Nombre del lote<input name="name" required maxlength="80" placeholder="Lote diciembre"></label>
+    <label>Aves iniciales<input name="initialBirds" required type="number" min="1" step="1"></label>
+    <label>Edad inicial (días)<input name="initialAge" required type="number" min="0" step="1"></label>
+    <label>Peso medio inicial (g)<input name="initialWeightG" required type="number" min="0.01" step="any"></label>
+    <button>Guardar lote</button>
+  </form><p id="setup-note" class="muted"></p></section>
+  <section><h2>2. Indicadores</h2><div id="indicators" class="metrics" aria-live="polite"></div><p id="coverage" class="muted"></p><p class="muted">La conversión aparente es alimento consumido / ganancia neta de biomasa viva; no está ajustada por peso de bajas y no equivale necesariamente a la conversión de una tabla comercial. La ganancia diaria usa pesos medios. Registra cada día, incluso si el consumo o las bajas son cero.</p></section>
+  <section><h2>3. Registrar un día</h2><form id="daily" class="fields">
+    <label>Edad (días)<input name="age" required type="number" min="1" step="1"></label>
+    <label>Peso medio de muestra (g)<input name="weightG" type="number" min="0.01" step="any" placeholder="Opcional"></label>
+    <label>Alimento consumido (kg)<input name="feedKg" required type="number" min="0" step="any"></label>
+    <label>Bajas del día<input name="deaths" required type="number" min="0" step="1" value="0"></label>
+    <button>Guardar registro</button>
+  </form><p class="muted">Registra consumo real (no solo alimento ofrecido). Si no pesaste aves, deja el peso vacío. Introduce una edad posterior a la edad inicial; guardar una edad existente reemplaza ese registro.</p></section>
+  <section><div class="heading"><h2>4. Historial</h2><div class="actions"><button id="export" class="secondary" type="button">CSV</button><button id="backup" class="secondary" type="button">Copia JSON</button><button id="reset" class="danger" type="button">Nuevo lote</button></div></div>
+  <div class="scroll"><table><thead><tr><th>Edad (d)</th><th>Peso (g)</th><th>Consumo (kg)</th><th>Bajas</th><th>Acción</th></tr></thead><tbody id="history"></tbody></table></div></section>
+  <p id="status" role="status" aria-live="polite"></p>
+</main><footer class="shell">Software de código abierto · MIT (propuesto) · No sustituye asesoría veterinaria.</footer>
+<script type="module" src="./src/app.mjs"></script>
+</body></html>
