@@ -6,27 +6,33 @@
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-<header><div class="shell"><p class="eyebrow">AGROPRECISION OPEN / v0.1.0</p><h1>Registro avícola</h1><p>Control productivo local para lotes de pollos de engorde.</p></div></header>
-<main class="shell">
+<header><div class="shell"><p class="eyebrow">AGROPRECISION OPEN / v0.2.0</p><h1>Panel de producción avícola</h1><p>Mediciones de campo, indicadores y objetivos de crecimiento documentados.</p></div></header>
+<div class="workspace shell"><nav class="sidebar" aria-label="Módulos"><p class="nav-heading">PRODUCCIÓN ANIMAL</p><a href="#dashboard" class="active">Avicultura</a><a href="#growth">Curva de crecimiento</a><a href="#daily-section">Registro diario</a><a href="#history-section">Historial y exportación</a><p class="nav-heading">EN DESARROLLO</p><span>Ganadería</span><span>Porcicultura</span><span>Nutrición y costos</span><span>Agricultura de precisión</span></nav><main id="dashboard">
   <p class="notice">Prototipo. Los datos se guardan en este navegador, no en un servidor. Exporta tus registros para conservar una copia.</p>
   <section><h2>1. Configurar lote</h2><form id="setup" class="fields">
     <label>Nombre del lote<input name="name" required maxlength="80" placeholder="Lote diciembre"></label>
     <label>Aves iniciales<input name="initialBirds" required type="number" min="1" step="1"></label>
     <label>Edad inicial (días)<input name="initialAge" required type="number" min="0" step="1"></label>
-    <label>Peso medio inicial (g)<input name="initialWeightG" required type="number" min="0.01" step="any"></label>
+    <label>Línea genética (opcional)<select name="referenceId"><option value="">No identificada</option><option value="ross308">Ross 308 / 308 FF</option><option value="cobb500">Cobb 500</option></select></label><label>Peso medio inicial (g)<input name="initialWeightG" required type="number" min="0.01" step="any"></label>
     <button>Guardar lote</button>
   </form><p id="setup-note" class="muted"></p></section>
   <section><h2>2. Indicadores</h2><div id="indicators" class="metrics" aria-live="polite"></div><p id="coverage" class="muted"></p><p class="muted">La conversión aparente es alimento consumido / ganancia neta de biomasa viva; no está ajustada por peso de bajas y no equivale necesariamente a la conversión de una tabla comercial. La ganancia diaria usa pesos medios. Registra cada día, incluso si el consumo o las bajas son cero.</p></section>
-  <section><h2>3. Registrar un día</h2><form id="daily" class="fields">
+  <section id="growth" class="growth"><div class="heading"><div><p class="eyebrow small">REFERENCIAS TÉCNICAS · EDICIÓN 2022</p><h2>3. Curva de crecimiento</h2></div><label>Línea de referencia del lote<select id="reference-select" disabled><option value="">No identificada</option><option value="ross308">Ross 308 / 308 FF</option><option value="cobb500">Cobb 500</option></select></label></div>
+  <p id="reference-label" class="muted"></p><div class="metrics comparison"><div class="metric"><span>Objetivo de peso a la edad</span><strong id="reference-target">—</strong></div><div class="metric"><span>Diferencia medida − objetivo</span><strong id="reference-delta">—</strong></div><div class="metric"><span>Peso / objetivo</span><strong id="reference-attainment">—</strong></div></div>
+  <p id="reference-note" class="muted" aria-live="polite"></p>
+  <div class="legend" id="reference-legend"></div><svg id="growth-chart" viewBox="0 0 800 310" role="img" aria-label="Curva de crecimiento por edad"></svg>
+  <p class="muted">Las líneas discontinuas son metas de los fabricantes para lotes mixtos; los puntos verdes representan pesos ingresados por el productor. Las líneas entre mediciones no son datos de días sin pesaje. Las metas no garantizan el rendimiento local ni estiman la grasa corporal. No se extrapola después de 45 días.</p>
+  <details><summary>Objetivos semanales y fuentes originales</summary><div class="scroll"><table><thead><tr><th>Edad (días)</th><th>Ross 308 / 308 FF (g)</th><th>Cobb 500 (g)</th></tr></thead><tbody id="reference-table"></tbody></table></div><ul id="reference-sources" class="muted"></ul><p class="muted">Tablas métricas as-hatched (lotes mixtos), edición 2022. Se usa únicamente el peso vivo como comparación; la conversión aparente local no se compara directamente con la conversión de los fabricantes por diferencias en el cálculo.</p></details></section>
+  <section id="daily-section"><h2>4. Registrar un día</h2><form id="daily" class="fields">
     <label>Edad (días)<input name="age" required type="number" min="1" step="1"></label>
     <label>Peso medio de muestra (g)<input name="weightG" type="number" min="0.01" step="any" placeholder="Opcional"></label>
     <label>Alimento consumido (kg)<input name="feedKg" required type="number" min="0" step="any"></label>
     <label>Bajas del día<input name="deaths" required type="number" min="0" step="1" value="0"></label>
     <button>Guardar registro</button>
   </form><p class="muted">Registra consumo real (no solo alimento ofrecido). Si no pesaste aves, deja el peso vacío. Introduce una edad posterior a la edad inicial; guardar una edad existente reemplaza ese registro.</p></section>
-  <section><div class="heading"><h2>4. Historial</h2><div class="actions"><button id="export" class="secondary" type="button">CSV</button><button id="backup" class="secondary" type="button">Copia JSON</button><button id="reset" class="danger" type="button">Nuevo lote</button></div></div>
+  <section id="history-section"><div class="heading"><h2>5. Historial</h2><div class="actions"><button id="export" class="secondary" type="button">CSV</button><button id="backup" class="secondary" type="button">Copia JSON</button><button id="reset" class="danger" type="button">Nuevo lote</button></div></div>
   <div class="scroll"><table><thead><tr><th>Edad (d)</th><th>Peso (g)</th><th>Consumo (kg)</th><th>Bajas</th><th>Acción</th></tr></thead><tbody id="history"></tbody></table></div></section>
   <p id="status" role="status" aria-live="polite"></p>
-</main><footer class="shell">Software de código abierto · MIT (propuesto) · No sustituye asesoría veterinaria.</footer>
+</main></div><footer class="shell">Software de código abierto · MIT (propuesto) · No sustituye asesoría veterinaria.</footer>
 <script type="module" src="./src/app.mjs"></script>
 </body></html>
