@@ -6,15 +6,17 @@
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-<header><div class="shell"><p class="eyebrow">AGROPRECISION OPEN / v0.2.0</p><h1>Panel de producción avícola</h1><p>Mediciones de campo, indicadores y objetivos de crecimiento documentados.</p></div></header>
-<div class="workspace shell"><nav class="sidebar" aria-label="Módulos"><p class="nav-heading">PRODUCCIÓN ANIMAL</p><a href="#dashboard" class="active">Avicultura</a><a href="#growth">Curva de crecimiento</a><a href="#daily-section">Registro diario</a><a href="#history-section">Historial y exportación</a><p class="nav-heading">EN DESARROLLO</p><span>Ganadería</span><span>Porcicultura</span><span>Nutrición y costos</span><span>Agricultura de precisión</span></nav><main id="dashboard">
+<header><div class="shell"><p class="eyebrow">AGROPRECISION OPEN / v0.3.0</p><h1>Panel de producción avícola</h1><p>Gestión de lotes, mediciones productivas y control económico.</p></div></header>
+<div class="workspace shell"><nav class="sidebar" aria-label="Módulos"><p class="nav-heading">PRODUCCIÓN ANIMAL</p><a href="#dashboard" class="active">Avicultura</a><a href="#growth">Curva de crecimiento</a><a href="#daily-section">Registro diario</a><a href="#environment">Agua y ambiente</a><a href="#economics">Economía</a><a href="#history-section">Historial y exportación</a><p class="nav-heading">EN DESARROLLO</p><span>Ganadería</span><span>Porcicultura</span><span>Formulación nutricional</span><span>Agricultura de precisión</span></nav><main id="dashboard">
   <p class="notice">Prototipo. Los datos se guardan en este navegador, no en un servidor. Exporta tus registros para conservar una copia.</p>
-  <section><h2>1. Configurar lote</h2><form id="setup" class="fields">
+  <section id="lots"><div class="heading"><h2>1. Gestión de lotes</h2><button id="new-lot" type="button" class="secondary">+ Crear otro lote</button></div>
+  <div class="lot-toolbar"><label>Lote activo<select id="lot-select"><option value="">Sin lotes</option></select></label><span id="lot-count" class="muted"></span></div>
+  <form id="setup" class="fields">
     <label>Nombre del lote<input name="name" required maxlength="80" placeholder="Lote diciembre"></label>
     <label>Aves iniciales<input name="initialBirds" required type="number" min="1" step="1"></label>
     <label>Edad inicial (días)<input name="initialAge" required type="number" min="0" step="1"></label>
     <label>Línea genética (opcional)<select name="referenceId"><option value="">No identificada</option><option value="ross308">Ross 308 / 308 FF</option><option value="cobb500">Cobb 500</option></select></label><label>Peso medio inicial (g)<input name="initialWeightG" required type="number" min="0.01" step="any"></label>
-    <button>Guardar lote</button>
+    <button>Crear lote</button>
   </form><p id="setup-note" class="muted"></p></section>
   <section><h2>2. Indicadores</h2><div id="indicators" class="metrics" aria-live="polite"></div><p id="coverage" class="muted"></p><p class="muted">La conversión aparente es alimento consumido / ganancia neta de biomasa viva; no está ajustada por peso de bajas y no equivale necesariamente a la conversión de una tabla comercial. La ganancia diaria usa pesos medios. Registra cada día, incluso si el consumo o las bajas son cero.</p></section>
   <section id="growth" class="growth"><div class="heading"><div><p class="eyebrow small">REFERENCIAS TÉCNICAS · EDICIÓN 2022</p><h2>3. Curva de crecimiento</h2></div><label>Línea de referencia del lote<select id="reference-select" disabled><option value="">No identificada</option><option value="ross308">Ross 308 / 308 FF</option><option value="cobb500">Cobb 500</option></select></label></div>
@@ -28,11 +30,19 @@
     <label>Peso medio de muestra (g)<input name="weightG" type="number" min="0.01" step="any" placeholder="Opcional"></label>
     <label>Alimento consumido (kg)<input name="feedKg" required type="number" min="0" step="any"></label>
     <label>Bajas del día<input name="deaths" required type="number" min="0" step="1" value="0"></label>
+    <label>Fase de alimentación<select name="phase"><option value="">No registrada</option><option value="starter">Iniciación</option><option value="grower">Crecimiento</option><option value="finisher">Finalización</option><option value="other">Otra</option></select></label>
+    <label>Agua consumida (L)<input name="waterL" type="number" min="0" step="any" placeholder="Opcional"></label>
+    <label>Temperatura medida (°C)<input name="temperatureC" type="number" min="-273.15" step="any" placeholder="Opcional"></label>
+    <label>Humedad relativa (%)<input name="humidityPct" type="number" min="0" max="100" step="any" placeholder="Opcional"></label>
     <button>Guardar registro</button>
-  </form><p class="muted">Registra consumo real (no solo alimento ofrecido). Si no pesaste aves, deja el peso vacío. Introduce una edad posterior a la edad inicial; guardar una edad existente reemplaza ese registro.</p></section>
-  <section id="history-section"><div class="heading"><h2>5. Historial</h2><div class="actions"><button id="export" class="secondary" type="button">CSV</button><button id="backup" class="secondary" type="button">Copia JSON</button><button id="reset" class="danger" type="button">Nuevo lote</button></div></div>
-  <div class="scroll"><table><thead><tr><th>Edad (d)</th><th>Peso (g)</th><th>Consumo (kg)</th><th>Bajas</th><th>Acción</th></tr></thead><tbody id="history"></tbody></table></div></section>
-  <p id="status" role="status" aria-live="polite"></p>
+  </form><p class="muted">Registra consumo real (no solo alimento ofrecido). Si no pesaste aves, deja el peso vacío. Introduce una edad posterior a la edad inicial; guardar una edad existente reemplaza ese registro. Deja en blanco lo que no mediste; cero significa una medición de cero. La fase identifica el alimento utilizado, no prescribe una edad de cambio.</p></section>
+  <section id="environment"><h2>5. Agua, nutrición y ambiente</h2><div id="environment-metrics" class="metrics"></div><p class="muted" id="environment-note"></p><p class="muted">La relación agua/alimento se calcula solo para días con agua registrada y alimento consumido, en L/kg. Temperatura y humedad corresponden al último día registrado, no a un promedio diario ni a una alerta sanitaria.</p></section>
+  <section id="economics"><h2>6. Control económico · COP</h2><div class="metrics" id="economic-metrics"></div><p class="muted">Saldo de caja registrado = ingresos menos egresos. No equivale a utilidad contable: no calcula inventarios, depreciaciones ni ingresos pendientes. Registra cada movimiento una sola vez.</p>
+    <form id="transaction" class="fields"><label>Fecha<input name="date" type="date" required></label><label>Concepto<select name="category" required><optgroup label="Egresos"><option value="chicks">Compra de aves</option><option value="feed">Alimento</option><option value="bedding">Cama</option><option value="health">Sanidad</option><option value="utilities">Agua y energía</option><option value="labor">Mano de obra</option><option value="transport">Transporte</option><option value="other">Otros gastos</option></optgroup><optgroup label="Ingresos"><option value="bird_sale">Venta de aves</option><option value="other_income">Otros ingresos</option></optgroup></select></label><label>Valor (COP)<input name="amountCOP" type="number" min="1" step="1" required></label><label>Nota o comprobante (opcional)<input name="note" maxlength="200"></label><button>Registrar movimiento</button></form>
+    <div class="heading ledger-heading"><h3>Movimientos registrados</h3><button id="ledger-export" type="button" class="secondary">Exportar costos CSV</button></div><div class="scroll"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th>Valor (COP)</th><th>Nota</th><th>Acción</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
+  <section id="history-section"><div class="heading"><h2>7. Historial y copias</h2><div class="actions"><button id="export" class="secondary" type="button">CSV</button><button id="backup" class="secondary" type="button">Copia de todos los lotes (JSON)</button><button id="restore" class="secondary" type="button">Restaurar copia</button><input id="restore-file" type="file" accept=".json,application/json" hidden><button id="reset" class="danger" type="button">Eliminar lote activo</button></div></div>
+  <div class="scroll"><table><thead><tr><th>Edad (d)</th><th>Peso (g)</th><th>Consumo (kg)</th><th>Bajas</th><th>Agua (L)</th><th>Temp. (°C)</th><th>HR (%)</th><th>Fase</th><th>Acción</th></tr></thead><tbody id="history"></tbody></table></div></section>
+  <p class="muted">CSV exporta los registros del lote activo. La copia JSON incluye todos los lotes y movimientos. Restaurar reemplaza los datos locales después de confirmar.</p><p id="status" role="status" aria-live="polite"></p>
 </main></div><footer class="shell">Software de código abierto · MIT (propuesto) · No sustituye asesoría veterinaria.</footer>
 <script type="module" src="./src/app.mjs"></script>
 </body></html>

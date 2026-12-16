@@ -1,16 +1,18 @@
 # AgroPrecision Open
 
-**Estado: prototipo de campo (0.2.0).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
+**Estado: prototipo de campo (0.3.0).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
 
 ## Qué funciona
 
-- Configuración de un lote y registro por día de edad, con peso medio, consumo real y bajas.
+- Configuración de múltiples lotes independientes y registro por día de edad, con peso medio, consumo real y bajas.
 - Cálculo de aves vivas registradas, mortalidad, consumo acumulado, ganancia media diaria, biomasa viva estimada y conversión alimenticia aparente.
 - Edición y eliminación de registros; almacenamiento local y exportación CSV/JSON.
 - Validación de registros y pruebas automatizadas del motor de cálculo.
 - Panel de crecimiento con objetivos de peso vivo diarios de Ross 308/308 FF y Cobb 500 (0–45 días, lotes mixtos, edición 2022), fuentes enlazadas, desviación y cumplimiento descriptivo.
 - Elección opcional de línea genética por lote; si es desconocida no se calcula cumplimiento.
-- Conserva el almacenamiento local de v0.1.0 sin sustituir mediciones por objetivos.
+- Migración de v0.1/v0.2 a un almacén de múltiples lotes, manteniendo la clave original intacta.
+- Registro opcional de fase del alimento, agua, temperatura y humedad, sin asumir valores omitidos.
+- Libro de ingresos y egresos en COP por lote; exportación CSV y copias JSON completas con restauración validada.
 
 ## Ejecutar localmente
 
@@ -28,7 +30,13 @@ También se puede publicar gratuitamente como sitio estático con GitHub Pages: 
 
 Las fórmulas usan gramos por ave, kilogramos de alimento consumido y días de edad. Mortalidad = bajas registradas / aves iniciales × 100. Ganancia diaria = diferencia entre peso promedio actual e inicial / días transcurridos. La conversión aparente divide el consumo registrado por la ganancia neta de biomasa viva; no ajusta la biomasa de bajas ni es necesariamente comparable con indicadores comerciales. No se calcula con días omitidos, peso final ausente, consumo cero o ganancia neta no positiva. El peso de una muestra se extrapola al número de aves vivas. Los indicadores de un lote incompleto son parciales.
 
-El prototipo maneja un lote en un solo navegador. Los datos permanecen en localStorage; borrar datos del navegador los elimina. JSON permite conservar una copia con configuración y registros; la importación aún no está implementada. No se recopilan datos de otros usuarios. No hay prescripciones veterinarias ni formulación nutricional automatizada. Las métricas necesitan validación técnica y de campo.
+El prototipo maneja varios lotes en un solo navegador. Los datos permanecen en localStorage bajo la clave agroprecision-open:v2; las versiones anteriores usaban agroprecision-open:v1, que se conserva sin modificación al migrar. Borrar datos del navegador los elimina. Exporta una copia JSON de todos los lotes antes de actualizar, eliminar un lote o restaurar una copia. La restauración valida datos y reemplaza todo el almacén después de confirmar; también acepta copias de v0.1/v0.2. No hay sincronización entre dispositivos ni usuarios. Si se usa otro puerto o nombre de host, el navegador puede tener otro almacén. No se recopilan datos de otros usuarios. No hay prescripciones veterinarias ni formulación nutricional automatizada. Las métricas necesitan validación técnica y de campo.
+
+## Registros de ambiente, alimentación y economía
+
+El agua se expresa en litros y el consumo en kg. La relación agua/alimento = suma del agua medida / suma del alimento de los mismos días que tienen registro de agua; se informa cuántos días tienen datos y no se calcula con denominador cero. No es un diagnóstico de hidratación. La temperatura (°C), humedad relativa (%) y fase corresponden al último día registrado; el usuario registra la fase del alimento realmente utilizado, sin imponer edades de cambio ni requerimientos nutricionales. No se imputan campos faltantes ni se configuran umbrales sanitarios. Los límites de entrada son comprobaciones físicas o de formato, no rangos recomendados de crianza.
+
+Los movimientos son ingresos o egresos monetarios reales anotados por el usuario, en COP enteros. Saldo de caja registrado = ingresos − egresos registrados; egresos por ave inicial = egresos / aves iniciales. Estos cálculos son aritmética de registros, no una proyección de rentabilidad ni utilidad contable. No incluyen inventarios, depreciación, asignación de costos compartidos o transacciones omitidas. Los gastos de alimento se registran manualmente una sola vez, sin multiplicarlos automáticamente por el consumo. Los datos de las pruebas son sintéticos y no demuestran rendimiento de campo.
 
 ## Referencias técnicas y límites de comparación
 
@@ -39,8 +47,8 @@ Los valores numéricos de peso vivo por ave de estas ediciones se transcribieron
 
 ## Roadmap propuesto
 
-1. Avicultura: piloto de campo, retroalimentación, importación de datos y múltiples lotes.
-2. Reportes de costos, registro ambiental y validación del comparador de peso.
+1. Avicultura: piloto de campo, retroalimentación, uniformidad y registros sanitarios.
+2. Validar los módulos de costos, registros ambientales y comparador de peso; nutrición con fuentes verificadas.
 3. Modelo de datos compartido para bovinos, porcinos y otras especies.
 4. Registros ambientales y sensores, integración con agricultura de precisión.
 
@@ -52,6 +60,6 @@ Abre un issue con el problema, datos de ejemplo no sensibles, unidades, resultad
 
 ## English overview
 
-AgroPrecision Open is an early-stage, local-first open-source prototype for livestock production records, initially focused on broiler flocks. It provides daily measurements, transparent productivity indicators, CSV/JSON export and automated unit tests. Future modules may support other species and precision agriculture. Field validation, adoption and multi-flock support are not yet established.
+AgroPrecision Open is an early-stage, local-first open-source prototype for livestock production records, initially focused on broiler flocks. It provides daily measurements, transparent productivity indicators, CSV/JSON export and automated unit tests. It also supports multiple locally stored flocks, optional environmental observations, cash-flow records in COP, and validated backup restoration. Future modules may support other species and precision agriculture. Field validation and adoption are not yet established.
 
 License: MIT for project code; source publications remain the property of their respective rights holders.
