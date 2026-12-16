@@ -1,6 +1,7 @@
 import { summarize } from './metrics.mjs';
-import { getReference } from './references.mjs';
 import { renderGrowth } from './growth.mjs';
+import { genetic, referenceFor } from './catalog.mjs';
+import { initCatalog, syncCatalog, initNutrition } from './library-ui.mjs';
 import { PHASES, CATEGORIES, emptyState, validateState, migrateLegacy, addLot, updateLot, summarizeManagement, dailyCsv, ledgerCsv } from './management.mjs';
 
 const $=id=>document.getElementById(id);
@@ -38,6 +39,7 @@ const dailyFields=['age','weightG','feedKg','deaths','phase','waterL','temperatu
 function clearForms(){$('daily').reset();$('transaction').reset();}
 function render(){
   const lot=active(),flock=lot?.flock??null;
+  syncCatalog(flock,!!storageError);
   $('lot-select').replaceChildren();
   if(!state.lots.length){const opt=document.createElement('option');opt.value='';opt.textContent='Sin lotes';$('lot-select').append(opt);}
   else if(!lot){const opt=document.createElement('option');opt.value='';opt.textContent='Selecciona un lote';$('lot-select').append(opt);}
@@ -53,7 +55,7 @@ function render(){
   $('coverage').textContent='';$('environment-note').textContent='';
   if(!lot){$('indicators').textContent='Configura tu primer lote.';renderGrowth(null,[],null);return;}
   const m=summarize(flock,lot.records),a=summarizeManagement(lot);
-  renderGrowth(flock,lot.records,m);if(storageError)$('reference-select').disabled=true;
+  renderGrowth(flock,lot.records,m);$('reference-select').disabled=true;
   metric($('indicators'),[['Edad',fmt(m.age,'d',0)],['Aves vivas registradas',fmt(m.birds,'',0)],['Mortalidad registrada',fmt(m.mortalityPct,'%')],['Consumo registrado',fmt(m.feedKg,'kg')],['Peso medio actual',fmt(m.weightG,'g',1)],['Ganancia media diaria',fmt(m.avgDailyGainG,'g/d')],['Biomasa viva estimada',fmt(m.biomassKg,'kg')],['Conversión aparente',fmt(m.apparentFcr,'kg/kg')]]);
   metric($('environment-metrics'),[['Agua registrada',fmt(a.waterL,'L')],['Agua / alimento · días con datos',fmt(a.waterFeedRatio,'L/kg')],['Última temperatura',fmt(a.temperatureC,'°C',1)],['Última humedad',fmt(a.humidityPct,'%',1)],['Última fase',phaseName(a.phase)]]);
   $('environment-note').textContent=a.waterDays+' de '+m.elapsedDays+' días transcurridos tienen registro de agua. '+(a.latestAge===null?'Sin registros diarios.':'Último día registrado: '+a.latestAge+'.');
@@ -74,9 +76,9 @@ function render(){
 }
 $('new-lot').onclick=()=>{$('setup').reset();$('setup').elements.name.focus();};
 $('lot-select').onchange=e=>attempt(()=>{clearForms();commit({...state,activeId:e.target.value||null});status('Lote seleccionado.');});
-$('setup').onsubmit=e=>{e.preventDefault();attempt(()=>{const f=new FormData(e.target);const flock={name:String(f.get('name')).trim(),initialBirds:Number(f.get('initialBirds')),initialAge:Number(f.get('initialAge')),initialWeightG:Number(f.get('initialWeightG')),referenceId:getReference(f.get('referenceId'))?f.get('referenceId'):''};clearForms();commit(addLot(state,uid(),flock));e.target.reset();status('Lote creado; los otros lotes se conservaron.');});};
+$('setup').onsubmit=e=>{e.preventDefault();attempt(()=>{const f=new FormData(e.target);const flock={name:String(f.get('name')).trim(),initialBirds:Number(f.get('initialBirds')),initialAge:Number(f.get('initialAge')),initialWeightG:Number(f.get('initialWeightG')),geneticId:genetic(f.get('referenceId'))?.id??'',referenceId:referenceFor(f.get('referenceId'))};clearForms();commit(addLot(state,uid(),flock));e.target.reset();status('Lote creado; los otros lotes se conservaron.');});};
 $('daily').onsubmit=e=>{e.preventDefault();attempt(()=>{const lot=active();if(!lot)return;const f=new FormData(e.target);const opt=name=>f.get(name)===''?null:Number(f.get(name));const r={age:Number(f.get('age')),weightG:opt('weightG'),feedKg:Number(f.get('feedKg')),deaths:Number(f.get('deaths')),waterL:opt('waterL'),temperatureC:opt('temperatureC'),humidityPct:opt('humidityPct'),phase:String(f.get('phase')||'')};changeLot({records:[...lot.records.filter(x=>x.age!==r.age),r]});const nextAge=$('daily').elements.age.value;e.target.reset();$('daily').elements.age.value=nextAge;status('Registro guardado.');});};
-$('reference-select').onchange=e=>attempt(()=>{const lot=active();if(!lot)return;const id=e.target.value;changeLot({flock:{...lot.flock,referenceId:getReference(id)?id:''}});status('Referencia actualizada.');});
+
 $('transaction').onsubmit=e=>{e.preventDefault();attempt(()=>{const lot=active();if(!lot)return;const f=new FormData(e.target),category=String(f.get('category')),t={id:uid(),date:String(f.get('date')),category,kind:['bird_sale','other_income'].includes(category)?'income':'expense',amountCOP:Number(f.get('amountCOP')),note:String(f.get('note')||'').trim()};changeLot({transactions:[...lot.transactions,t]});e.target.reset();status('Movimiento registrado.');});};
 function download(filename,content,mime){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('export').onclick=()=>{const lot=active();if(lot)download('registros-avicolas.csv',dailyCsv(lot.records),'text/csv;charset=utf-8');};
@@ -85,4 +87,5 @@ $('backup').onclick=()=>download('agroprecision-todos-los-lotes.json',JSON.strin
 $('restore').onclick=()=>$('restore-file').click();
 $('restore-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>10*1024*1024)throw new Error('Copia mayor a 10 MB.');const raw=JSON.parse(await file.text());const restored=raw.schemaVersion===2?validateState(raw):migrateLegacy(raw);if(confirm('Esta copia contiene '+restored.lots.length+' lote(s). Reemplazará TODOS los datos actuales. ¿Ya guardaste una copia y deseas continuar?')){clearForms();commit(restored);status('Copia restaurada.');}}catch(err){status(err.message,true);}finally{e.target.value='';}};
 $('reset').onclick=()=>{const lot=active();if(lot&&confirm('¿Eliminar definitivamente el lote '+lot.flock.name+' y sus registros? Exporta una copia antes de hacerlo.'))attempt(()=>{const lots=state.lots.filter(l=>l.id!==lot.id);clearForms();commit({...state,lots,activeId:lots[0]?.id??null});status('Lote eliminado.');});};
-render();if(storageError)status(storageError,true);
+initCatalog(id=>attempt(()=>{const lot=active();if(!lot)return;changeLot({flock:{...lot.flock,geneticId:genetic(id)?.id??'',referenceId:referenceFor(id)}});status('Identidad genética del lote actualizada.');}));
+initNutrition();render();if(storageError)status(storageError,true);

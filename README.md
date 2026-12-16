@@ -1,6 +1,6 @@
 # AgroPrecision Open
 
-**Estado: prototipo de campo (0.3.0).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
+**Estado: prototipo de campo (0.4.0).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
 
 ## Qué funciona
 
@@ -13,6 +13,10 @@
 - Migración de v0.1/v0.2 a un almacén de múltiples lotes, manteniendo la clave original intacta.
 - Registro opcional de fase del alimento, agua, temperatura y humedad, sin asumir valores omitidos.
 - Libro de ingresos y egresos en COP por lote; exportación CSV y copias JSON completas con restauración validada.
+
+- Catálogo de cuatro líneas comerciales y tres razas tradicionales, con identidad genética por lote y vínculos a las fuentes originales.
+- Fotografías externas opcionales de Wikimedia Commons con atribución y licencia; foto comercial genérica, nunca identificación visual de una línea.
+- Biblioteca de cuatro materias primas con promedios de Feedipedia, conversión de materia seca a base tal cual, calculadora de mezcla ponderada y costo en COP con exportación JSON.
 
 ## Ejecutar localmente
 
@@ -44,6 +48,12 @@ Los movimientos son ingresos o egresos monetarios reales anotados por el usuario
 - Cobb, *Cobb500 Broiler Performance & Nutrition Supplement* (2022), p. 2, metric as-hatched: https://www.cobbgenetics.com/assets/Cobb-Files/2022-Cobb500-Broiler-Performance-Nutrition-Supplement.pdf#page=4
 
 Los valores numéricos de peso vivo por ave de estas ediciones se transcribieron para las edades 0–45. No son datos de una granja ni garantizan rendimientos. El porcentaje descriptivo es 100 × peso medio medido / peso objetivo de la misma edad. No se extrapola fuera de las edades disponibles. No se compara la conversión aparente calculada por el software con el FCR comercial: sus bases no son equivalentes. Tampoco se estima grasa corporal, rendimiento de canal o estado sanitario a partir del peso. Los derechos sobre las publicaciones originales corresponden a sus titulares; la licencia del código no concede derechos sobre los documentos originales.
+
+## Biblioteca genética y nutricional (v0.4)
+
+Las fichas se documentan en src/catalog.mjs (Aviagen, Cobb, Hubbard, The Livestock Conservancy). Los lotes antiguos se conservan; cuando tienen una referencia Ross 308 o Cobb 500, se infiere únicamente esa identidad previamente seleccionada. Las demás fichas no tienen curva integrada; nunca se reutiliza la curva Ross 308 para Ross 308 AP. Las fotografías no se incluyen bajo la licencia MIT; se enlazan a los originales de Wikimedia Commons y se muestran solo mediante solicitud explícita. Véase docs/IMAGE-CREDITS.md.
+
+Las referencias de composición se almacenan en src/nutrition.mjs: Feedipedia, tablas de maíz de Centro/Sudamérica, harina de soya tipo 48, sorgo todos los tipos y salvado de trigo, consultadas el 2026-12-16. MS % tal cual, PB/FDN/FDA % MS, Ca y P total g/kg MS. Para aproximar el porcentaje tal cual, multiplicar el porcentaje MS por la fracción de materia seca; para minerales, convertir primero g/kg a %. Son productos de promedios tabulares y no mediciones del mismo lote. Los restantes nutrientes se dejan sin valor; el usuario introduce datos con fuente. La mezcla usa cantidades tal cual; composición = suma(kg × valor) / kg total. Si un ingrediente incluido carece de un valor, el nutriente no se calcula y se muestra cobertura de masa. El costo requiere precios de todos los ingredientes incluidos. No se calculan requisitos ni recomendaciones, no se garantiza una dieta equilibrada, no se optimiza ni se evalúa inocuidad. El borrador de mezcla no se persiste: exportar JSON antes de recargar.
 
 ## Roadmap propuesto
 
