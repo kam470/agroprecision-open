@@ -23,3 +23,10 @@ export function genetic(id){return GENETICS.find(g=>g.id===id)??null;}
 export function geneticId(flock){return genetic(flock?.geneticId)?.id??genetic(flock?.referenceId)?.id??'';}
 export function referenceFor(id){return genetic(id)?.referenceId??'';}
 export function photoPage(p){return commons+p.file;}
+
+// Pure search/filter logic, preserving the source entries without mutation.
+const normalizeSearch=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim();
+export function filterGenetics({kind='all',purpose='',query=''}={}){
+ const terms=normalizeSearch(query).split(/\s+/).filter(Boolean);
+ return GENETICS.filter(g=>(kind==='all'||g.kind===kind)&&(!purpose||g.purpose===purpose)&&terms.every(t=>normalizeSearch([g.name,g.description,g.source,g.purpose].join(' ')).includes(t))).sort((a,b)=>(a.kind===b.kind?0:a.kind==='breed'?-1:1)||a.name.localeCompare(b.name,'es'));
+}

@@ -1,6 +1,6 @@
 # AgroPrecision Open
 
-**Estado: prototipo de campo (0.5.2).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
+**Estado: prototipo de campo (0.5.3).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
 
 ## Qué funciona
 
@@ -82,6 +82,10 @@ El simulador es independiente del libro de caja para impedir doble conteo. Se in
 El selector incluye los 32 departamentos y Bogotá D.C. Los municipios se derivan de las plazas publicadas mediante un mapa explícito de nombres (src/market-geo.mjs), con El Tambo (Cauca) como opción sin cotización cuando no hay datos; no es un directorio completo de municipios. Los nombres sin clasificación no se asignan por aproximación. El municipio es el nombre reportado por SIPSA, que puede diferir de la localización física de una plaza metropolitana. Referencia: DANE DIVIPOLA https://www.datos.gov.co/Mapas-Nacionales/DIVIPOLA-C-digos-municipios/gdxc-w37w. Los filtros separan departamento, municipio, presentación y plaza; no se inventan precios donde faltan datos. Se amplió el respaldo fechado al 11 de diciembre de 2026 a las 24 cotizaciones (13 fresco, 11 congelado) publicadas por Radicampo. El lector del anexo oficial ahora reconoce el encabezado de dos filas con Mercado mayorista y Pesos por kilogramo; una actualización validada reemplaza el respaldo con la fuente oficial. La consulta mantiene fecha y fuente visibles.
 
 El catálogo añade Sussex y Leghorn con fotografías independientes y referencias de The Livestock Conservancy. Cada raza tradicional usa su propia fotografía. La foto genérica de engorde se reserva para el encabezado. Las fichas comerciales usan una representación tipográfica propia, no una foto ni un logo oficial; se enlaza al fabricante. Las imágenes usan rutas originales de Wikimedia y mantienen créditos/licencias en docs/IMAGE-CREDITS.md. 
+
+## Interfaz y fotografías (v0.5.3)
+
+Nuevo sistema visual adaptable, navegación con iconos y menú móvil, y catálogo con búsqueda sin distinción de acentos, filtros por tipo/aptitud y asignación explícita de genética al lote. Los cálculos y el esquema de almacenamiento no cambian. El catálogo utiliza seis fotografías con atribución original: cinco razas distintas y una fotografía genérica de engorde. El flujo Prepare licensed breed photos genera WebP locales, redimensionados y sin metadatos, desde el manifiesto de fuentes verificadas; el catálogo usa la imagen local primero, con enlace y alternativa de carga original. Las imágenes conservan sus licencias individuales. Las líneas comerciales sin fotografía verificada mantienen tarjetas tipográficas y enlaces del fabricante. El flujo Browser UI checks utiliza Chromium para probar navegación, filtros, persistencia y adaptación móvil, y guarda capturas de escritorio y celular; no prueba una granja real ni certifica la aplicación.
 
 ## Roadmap propuesto
 

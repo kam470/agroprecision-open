@@ -1,40 +1,73 @@
-import {GENETICS,PHOTOS,geneticId,photoPage} from './catalog.mjs';
+import {GENETICS,PHOTOS,geneticId,photoPage,filterGenetics} from './catalog.mjs';
 import {FEEDS,NUTRIENTS,asFed,evaluateBlend} from './nutrition.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 const link=(text,url)=>{const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
 const fmt=(v,d=2)=>v==null?'—':new Intl.NumberFormat('es-CO',{maximumFractionDigits:d}).format(v);
-let photosEnabled=true;
+let photosEnabled=true,activeGenetic='',lotAvailable=false,assignGenetic=null,kind='all';
 function photo(key){
  const p=PHOTOS[key],fig=el('figure',null,'genetic-photo');
- const holder=el('div','Fotografía disponible en Wikimedia Commons','photo-placeholder');
- if(photosEnabled){const img=el('img');img.alt=p.alt;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{if(!img.dataset.retry){img.dataset.retry='1';img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.file);return;}img.replaceWith(holder);holder.textContent='No se pudo cargar la imagen. Abre el original.';};img.src=p.url;fig.append(img);}else fig.append(holder);
- const cap=el('figcaption');cap.append(link(p.credit+' · Wikimedia Commons',photoPage(p)),document.createTextNode(' · '),link(p.license,p.licenseUrl));fig.append(cap);return fig;
+ const frame=el('div',null,'genetic-photo-frame'),holder=el('div',photosEnabled?'Imagen no disponible · ver original':'Fotografía oculta','photo-placeholder');
+ if(photosEnabled){
+  const img=el('img');img.alt=p.alt;img.loading=key==='broiler'?'eager':'lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  const sources=['./assets/breeds/'+key+'.webp',p.url,'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.file)];
+  let index=0;img.onerror=()=>{index++;if(index<sources.length)img.src=sources[index];else img.replaceWith(holder);};img.src=sources[0];frame.append(img);
+ }else frame.append(holder);
+ const cap=el('figcaption');cap.append(link(p.credit,photoPage(p)),document.createTextNode(' · '),link(p.license,p.licenseUrl));fig.append(frame,cap);return fig;
 }
-function drawCatalog(){
- const filter=$('genetic-filter').value,grid=$('genetic-cards');grid.replaceChildren();
- $('broiler-photo').replaceChildren(photo('broiler'));
- for(const g of GENETICS.filter(g=>filter==='all'||g.kind===filter)){
-  const card=el('article',null,'library-card');
-  if(g.photo){card.append(photo(g.photo));}
-  else{const visual=el('div',null,'commercial-visual '+g.id);const display={ross308:['R','308 / FF','AVIAGEN'],ross308ap:['R','308 AP','AVIAGEN'],cobb500:['C','500','COBB'],hubbard:['H','EFFICIENCY PLUS','HUBBARD']}[g.id]??['AP',g.name,'LÍNEA COMERCIAL'];visual.append(el('span',display[0],'commercial-initial'),el('strong',display[1]),el('small',display[2]+' · IDENTIFICACIÓN TIPOGRÁFICA'));card.append(visual,el('p','Consulta imágenes y datos en la ficha original del fabricante. No se atribuye una fotografía sin verificar.','muted'));}
-  card.append(el('p',g.kind==='commercial'?'LÍNEA COMERCIAL':'RAZA TRADICIONAL','eyebrow small'),el('h3',g.name),el('p',g.purpose,'catalog-purpose'),el('p',g.description),el('p',g.referenceId?'Comparador de crecimiento disponible':'Sin curva de crecimiento incorporada','muted'),link(g.source,g.url));
-  grid.append(card);
+function commercialVisual(g){
+ const visual=el('div',null,'commercial-visual '+g.id);
+ const v={ross308:['R','308 / FF','AVIAGEN'],ross308ap:['R','308 AP','AVIAGEN'],cobb500:['C','500','COBB'],hubbard:['H','EFFICIENCY PLUS','HUBBARD']}[g.id]??['AP',g.name,'LÍNEA COMERCIAL'];
+ visual.append(el('span',v[0],'commercial-initial'),el('small',v[2]+' · LÍNEA COMERCIAL'),el('strong',v[1]),el('span','Ficha técnica del fabricante','commercial-caption'));
+ return visual;
+}
+function syncCardSelection(){
+ for(const card of $('genetic-cards').querySelectorAll('[data-genetic-id]')){
+  const selected=card.dataset.geneticId===activeGenetic;
+  card.classList.toggle('genetic-selected',selected);
+  const button=card.querySelector('.assign-genetic');button.disabled=!lotAvailable||selected;
+  button.textContent=selected?'Asignada al lote':lotAvailable?'Asignar al lote':'Selecciona un lote';
  }
 }
+function drawCatalog(){
+ const grid=$('genetic-cards');grid.replaceChildren();
+ const entries=filterGenetics({kind,purpose:$('genetic-purpose').value,query:$('genetic-search').value});
+ $('genetic-result-count').textContent=entries.length+' de '+GENETICS.length+' fichas disponibles';
+ for(const g of entries){
+  const card=el('article',null,'library-card genetic-card');card.dataset.geneticId=g.id;
+  const media=el('div',null,'genetic-media');
+  media.append(g.photo?photo(g.photo):commercialVisual(g));
+  const body=el('div',null,'genetic-card-body'),tags=el('div',null,'genetic-tags');
+  tags.append(el('span',g.kind==='commercial'?'Línea comercial':'Raza tradicional','genetic-type '+g.kind),el('span',g.purpose,'genetic-purpose'));
+  body.append(tags,el('h3',g.name),el('p',g.description,'genetic-description'));
+  const ref=el('div',null,'reference-state '+(g.referenceId?'available':'pending'));ref.append(el('span','', 'reference-dot'),el('span',g.referenceId?'Curva de crecimiento integrada':'Sin curva integrada'));body.append(ref);
+  const source=link('Fuente: '+g.source,g.url);source.className='genetic-source';body.append(source);
+  const action=el('button','Asignar al lote','secondary assign-genetic');action.type='button';action.onclick=()=>{if(!lotAvailable)return;if(confirm('¿Confirmas que el proveedor o los registros identifican el lote como '+g.name+'?'))assignGenetic?.(g.id);};body.append(action);card.append(media,body);grid.append(card);
+ }
+ if(!entries.length){const empty=el('div',null,'catalog-empty');empty.append(el('h3','No encontramos coincidencias'),el('p','Prueba con otro nombre o cambia los filtros.','muted'));const clear=el('button','Ver todas las fichas','secondary');clear.type='button';clear.onclick=resetFilters;empty.append(clear);grid.append(empty);}
+ syncCardSelection();
+}
+function selectKind(next){kind=next;for(const b of document.querySelectorAll('[data-genetic-kind]'))b.setAttribute('aria-pressed',String(b.dataset.geneticKind===kind));drawCatalog();}
+function resetFilters(){$('genetic-search').value='';$('genetic-purpose').value='';selectKind('all');}
+function drawHero(){ $('broiler-photo').replaceChildren(photo('broiler')); }
 export function initCatalog(onChange){
+ assignGenetic=onChange;
  const choices=[['','No identificada'],...GENETICS.map(g=>[g.id,g.name])];
  for(const select of [$('genetic-select'),$('setup').elements.referenceId]){
   select.replaceChildren();for(const [id,name] of choices){const option=el('option',name);option.value=id;select.append(option);}
  }
+ $('genetic-total').textContent=GENETICS.length;$('genetic-breeds').textContent=GENETICS.filter(g=>g.kind==='breed').length;$('genetic-commercial').textContent=GENETICS.filter(g=>g.kind==='commercial').length;
  $('genetic-select').onchange=e=>onChange(e.target.value);
- $('genetic-filter').onchange=drawCatalog;
- $('load-photos').onclick=()=>{photosEnabled=!photosEnabled;$('load-photos').textContent=photosEnabled?'Ocultar fotos externas':'Cargar fotografías';drawCatalog();};
- drawCatalog();
+ for(const b of document.querySelectorAll('[data-genetic-kind]'))b.onclick=()=>selectKind(b.dataset.geneticKind);
+ $('genetic-search').oninput=drawCatalog;$('genetic-purpose').onchange=drawCatalog;$('genetic-reset').onclick=resetFilters;
+ $('load-photos').onclick=()=>{photosEnabled=!photosEnabled;$('load-photos').textContent=photosEnabled?'Ocultar fotografías':'Mostrar fotografías';$('load-photos').setAttribute('aria-pressed',String(photosEnabled));drawHero();drawCatalog();};
+ drawHero();drawCatalog();
 }
 export function syncCatalog(flock,blocked=false){
- $('genetic-select').disabled=!flock||blocked;$('genetic-select').value=geneticId(flock);
- $('genetic-note').textContent=flock?'Identidad del lote: '+(GENETICS.find(g=>g.id===geneticId(flock))?.name??'sin identificar')+'. Confirma con el proveedor; la apariencia no basta.':'Crea o selecciona un lote antes de asignar su identidad genética.';
+ activeGenetic=geneticId(flock);lotAvailable=!!flock&&!blocked;
+ $('genetic-select').disabled=!lotAvailable;$('genetic-select').value=activeGenetic;
+ $('genetic-note').textContent=flock?'Lote: '+flock.name+' · '+(GENETICS.find(g=>g.id===activeGenetic)?.name??'Genética no identificada')+'. Confirma la identidad con el proveedor.':'Crea o selecciona un lote para vincular una raza.';
+ syncCardSelection();
 }
 function input(label,type='number',value='',max=null){const wrap=el('label',label),field=el('input');field.type=type;field.value=value;if(type==='number'){field.step='any';field.min='0';if(max!=null)field.max=String(max);}else field.maxLength=300;wrap.append(field);return [wrap,field];}
 let ingredients=[];

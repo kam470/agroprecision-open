@@ -29,3 +29,7 @@ No se copian fotografías clínicas del Manual Veterinario MSD: se enlazan las p
 | [ARS-White Leghorn hen.jpg](https://commons.wikimedia.org/wiki/File:ARS-White_Leghorn_hen.jpg) | Stephen Ausmus / USDA ARS | Dominio público (EE. UU.) |
 
 La foto genérica de engorde aparece una sola vez en el catálogo, no en cada ficha comercial. Se enlazan las fichas originales de los fabricantes sin reproducir sus imágenes no licenciadas.
+
+## Copias optimizadas locales (v0.5.3)
+
+El manifiesto [assets/breeds-manifest.json](../assets/breeds-manifest.json) recoge los seis archivos originales. Las copias WebP generadas por el script se redimensionan, convierten a RGB y re-encodan sin metadatos; no se altera intencionalmente el contenido de la fotografía. El recorte de la portada es únicamente de visualización CSS. Las copias conservan la licencia de su original (incluidas CC BY-SA 3.0 y 4.0 según corresponda); no pasan a estar bajo MIT. Se mantiene la atribución y el enlace a la licencia en cada ficha. Las fotografías no representan respaldo de sus autores ni certifican la identidad de un lote.
