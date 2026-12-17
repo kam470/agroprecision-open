@@ -49,9 +49,15 @@ try{
  }
  mkdirSync('qa-output',{recursive:true});
  await page.screenshot({path:'qa-output/genetics-desktop.png',fullPage:true});
- await page.setViewportSize({width:390,height:760});
+ await page.setViewportSize({width:390,height:540});
+ await page.waitForFunction(()=>matchMedia('(max-width:900px)').matches&&document.querySelector('#menu-toggle').getAttribute('aria-expanded')==='false');
  await page.locator('#menu-toggle').click();assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'),'true');
- assert.ok(await page.locator('#sidebar').evaluate(el=>el.scrollHeight>el.clientHeight),'Sidebar should scroll');
+ await page.waitForFunction(()=>{const s=document.querySelector('#sidebar');return s.clientHeight>0&&s.getBoundingClientRect().bottom<=innerHeight+2;});
+ const sidebar=await page.locator('#sidebar').evaluate(el=>({height:el.clientHeight,content:el.scrollHeight,overflow:getComputedStyle(el).overflowY}));
+ assert.equal(sidebar.overflow,'auto');
+ assert.ok(sidebar.content>sidebar.height,'Short viewport sidebar should scroll: '+JSON.stringify(sidebar));
+ await page.locator('#sidebar').evaluate(el=>el.scrollTop=el.scrollHeight);
+ assert.ok(await page.locator('#sidebar').evaluate(el=>el.scrollTop>0),'Sidebar scroll position must change');
  await page.locator('#sidebar a[href="#market"]').click();await page.waitForFunction(()=>document.body.dataset.page==='market');
  assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'),'false');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile market overflow');

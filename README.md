@@ -26,6 +26,10 @@
 - Catálogo de razas con fotografías externas visibles y opción de ocultarlas; una sola foto general de engorde y tarjetas tipográficas diferenciadas para las líneas comerciales sin imagen verificada.
 - Mercado y rentabilidad: referencias fechadas por plaza y presentación; cotizaciones locales guardadas por lote; estimación de beneficio, costo, equilibrio, margen y sensibilidad, con recomendaciones condicionadas.
 
+## Demostración pública (GitHub Pages)
+
+Dirección prevista: https://kam470.github.io/agroprecision-open/ (requiere activar GitHub Pages por primera vez y confirmar el despliegue). En Settings > Pages, selecciona GitHub Actions como Source; después ejecuta el flujo Publish AgroPrecision on GitHub Pages desde Actions si no se inicia automáticamente. El flujo comprueba las pruebas y publica únicamente los archivos estáticos de la aplicación, imágenes con licencia, referencias públicas de mercado y créditos. Se vuelve a desplegar en cambios de main y tras una actualización oficial de mercado exitosa. No se publican los registros de lotes del navegador. La dirección pública y localhost son orígenes distintos: para mover datos propios, exporta una copia JSON y restáurala únicamente en un navegador de confianza. No hay cuentas de usuario, sincronización ni almacenamiento centralizado.
+
 ## Ejecutar localmente
 
 No necesita una cuenta, API de pago ni instalación de dependencias JavaScript. Con Python 3 instalado, en la raíz del repositorio:
