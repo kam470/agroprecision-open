@@ -8,7 +8,7 @@ let photosEnabled=false;
 function photo(key){
  const p=PHOTOS[key],fig=el('figure',null,'genetic-photo');
  const holder=el('div','Fotografía disponible en Wikimedia Commons','photo-placeholder');
- if(photosEnabled){const img=el('img');img.alt=p.alt;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.replaceWith(holder);holder.textContent='No se pudo cargar la imagen. Abre el original.';};img.src=p.url;fig.append(img);}else fig.append(holder);
+ if(photosEnabled){const img=el('img');img.alt=p.alt;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.replaceWith(holder);holder.textContent='No se pudo cargar la imagen. Abre el original.';};img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.file)+'?width=640';fig.append(img);}else fig.append(holder);
  const cap=el('figcaption');cap.append(link(p.credit+' · Wikimedia Commons',photoPage(p)),document.createTextNode(' · '),link(p.license,p.licenseUrl));fig.append(cap);return fig;
 }
 function drawCatalog(){
