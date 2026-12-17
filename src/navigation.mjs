@@ -1,8 +1,8 @@
 // Hash navigation keeps all modules mounted to preserve in-progress forms.
 const menu=document.getElementById('sidebar');
 const toggle=document.getElementById('menu-toggle');
-const groups={dashboard:['lots','production-summary','growth'],lots:['lots'],growth:['growth'],'daily-section':['daily-section'],environment:['environment'],economics:['economics'],genetics:['genetics'],nutrition:['nutrition'],health:['health'],biosecurity:['biosecurity'],housing:['housing'],'history-section':['history-section']};
-const labels={dashboard:'Panel principal',lots:'Gestión de lotes',growth:'Curva de crecimiento','daily-section':'Registro diario',environment:'Agua y ambiente',economics:'Economía',genetics:'Genética y razas',nutrition:'Nutrición animal',health:'Sanidad y vacunación',biosecurity:'Bioseguridad',housing:'Infraestructura','history-section':'Historial y copias'};
+const groups={dashboard:['lots','production-summary','growth'],lots:['lots'],growth:['growth'],'daily-section':['daily-section'],environment:['environment'],economics:['economics'],market:['market'],genetics:['genetics'],nutrition:['nutrition'],health:['health'],biosecurity:['biosecurity'],housing:['housing'],'history-section':['history-section']};
+const labels={dashboard:'Panel principal',lots:'Gestión de lotes',growth:'Curva de crecimiento','daily-section':'Registro diario',environment:'Agua y ambiente',economics:'Economía',market:'Mercado y rentabilidad',genetics:'Genética y razas',nutrition:'Nutrición animal',health:'Sanidad y vacunación',biosecurity:'Bioseguridad',housing:'Infraestructura','history-section':'Historial y copias'};
 const mobile=matchMedia('(max-width:900px)');
 function syncMenu(){const open=mobile.matches?menu.classList.contains('open'):!document.body.classList.contains('nav-collapsed');toggle.setAttribute('aria-expanded',String(open));menu.inert=!open;}
 function closeMobile(){menu.classList.remove('open');syncMenu();}

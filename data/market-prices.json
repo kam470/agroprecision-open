@@ -1,0 +1,51 @@
+{
+  "periodStart": "2026-12-05",
+  "periodEnd": "2026-12-11",
+  "source": "¿A cómo? (Radicampo), reproducción de DANE–SIPSA; cotejo directo del anexo pendiente",
+  "sourceUrl": "https://acomo.radicampo.com/precios/pollo-entero-congelado-sin-visceras/",
+  "officialUrl": "https://www.dane.gov.co/index.php/estadisticas-por-tema/agropecuario/sistema-de-informacion-de-precios-sipsa/mayoristas-boletin-semanal-1/boletin-mayorista-semanal-2026",
+  "rows": [
+    {
+      "channel": "frozen",
+      "place": "Cali, Galería Alameda",
+      "mean": 11533,
+      "min": 11400,
+      "max": 11600
+    },
+    {
+      "channel": "frozen",
+      "place": "Cali, Santa Elena",
+      "mean": 11250,
+      "min": 11000,
+      "max": 11400
+    },
+    {
+      "channel": "frozen",
+      "place": "Popayán, Plaza de mercado del barrio Bolívar",
+      "mean": 11867,
+      "min": 11600,
+      "max": 12000
+    },
+    {
+      "channel": "fresh",
+      "place": "Palmira (Valle del Cauca)",
+      "mean": 11200,
+      "min": 11200,
+      "max": 11200
+    },
+    {
+      "channel": "fresh",
+      "place": "Tuluá (Valle del Cauca)",
+      "mean": 16050,
+      "min": 16000,
+      "max": 16100
+    },
+    {
+      "channel": "fresh",
+      "place": "Pasto, El Potrerillo",
+      "mean": 12700,
+      "min": 12700,
+      "max": 12700
+    }
+  ]
+}

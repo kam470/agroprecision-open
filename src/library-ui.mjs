@@ -4,11 +4,11 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 const link=(text,url)=>{const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
 const fmt=(v,d=2)=>v==null?'—':new Intl.NumberFormat('es-CO',{maximumFractionDigits:d}).format(v);
-let photosEnabled=false;
+let photosEnabled=true;
 function photo(key){
  const p=PHOTOS[key],fig=el('figure',null,'genetic-photo');
  const holder=el('div','Fotografía disponible en Wikimedia Commons','photo-placeholder');
- if(photosEnabled){const img=el('img');img.alt=p.alt;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.replaceWith(holder);holder.textContent='No se pudo cargar la imagen. Abre el original.';};img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.file)+'?width=640';fig.append(img);}else fig.append(holder);
+ if(photosEnabled){const img=el('img');img.alt=p.alt;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{if(!img.dataset.retry){img.dataset.retry='1';img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.file);return;}img.replaceWith(holder);holder.textContent='No se pudo cargar la imagen. Abre el original.';};img.src=p.url;fig.append(img);}else fig.append(holder);
  const cap=el('figcaption');cap.append(link(p.credit+' · Wikimedia Commons',photoPage(p)),document.createTextNode(' · '),link(p.license,p.licenseUrl));fig.append(cap);return fig;
 }
 function drawCatalog(){
@@ -16,7 +16,7 @@ function drawCatalog(){
  $('broiler-photo').replaceChildren(photo('broiler'));
  for(const g of GENETICS.filter(g=>filter==='all'||g.kind===filter)){
   const card=el('article',null,'library-card');
-  if(g.photo)card.append(photo(g.photo));
+  card.append(photo(g.photo||'broiler'));if(!g.photo)card.append(el('p','Fotografía genérica de engorde · no identifica esta línea','muted'));
   card.append(el('p',g.kind==='commercial'?'LÍNEA COMERCIAL':'RAZA TRADICIONAL','eyebrow small'),el('h3',g.name),el('p',g.purpose,'catalog-purpose'),el('p',g.description),el('p',g.referenceId?'Comparador de crecimiento disponible':'Sin curva de crecimiento incorporada','muted'),link(g.source,g.url));
   grid.append(card);
  }

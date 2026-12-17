@@ -1,6 +1,6 @@
 # AgroPrecision Open
 
-**Estado: prototipo de campo (0.5.0).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
+**Estado: prototipo de campo (0.5.1).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
 
 ## Qué funciona
 
@@ -22,6 +22,9 @@
 - Sanidad por lote: observaciones, vacunaciones realizadas, tratamientos administrados y fechas de seguimiento; ocho fichas educativas enlazadas a ICA/MSD.
 - Inspecciones de bioseguridad con tres estados y evidencia histórica; no equivalen a certificación.
 - Ficha de galpón, inventario, plano simbólico proporcional y densidad calculada; cinco fotografías externas opcionales con créditos.
+
+- Catálogo de razas con fotografías externas visibles y opción de ocultarlas; cada línea comercial usa una foto genérica identificada como tal cuando no hay fotografía verificable de esa línea.
+- Mercado y rentabilidad: referencias fechadas por plaza y presentación; cotizaciones locales guardadas por lote; estimación de beneficio, costo, equilibrio, margen y sensibilidad, con recomendaciones condicionadas.
 
 ## Ejecutar localmente
 
@@ -67,6 +70,12 @@ Se mantiene el almacén local v2; los nuevos campos opcionales por lote (housing
 Fuentes: ICA, Newcastle (https://www.ica.gov.co/micrositios/newcastle); ICA, medidas de prevención de influenza aviar (https://www.ica.gov.co/noticias/ica-medidas-prevencion-influenza-aviar); ICA, Resolución 3652 de 2014 (https://www.ica.gov.co/normatividad/normas-ica/resoluciones-oficinas-nacionales/2014/2014r3652); Manual Veterinario MSD, páginas de Gumboro, Marek, coccidiosis, bronquitis infecciosa, salmonelosis y colibacilosis enlazadas en la biblioteca. Consulta: 2026-12-17. No se reproduce un protocolo legal completo ni se afirma conformidad normativa.
 
 Área útil = largo útil × ancho útil; aves/m² = aves vivas registradas / área útil; kg/m² = biomasa viva estimada / área útil; aves por equipo = aves vivas / unidades registradas, solo si el divisor es positivo. No se estima capacidad óptima ni se indican límites de densidad. Una ficha describe el área asignada al lote activo; no agrega otros lotes que pudieran compartir el galpón. El esquema es proporcional a las dimensiones, con iconos simbólicos limitados, y no es un plano de construcción. Las inspecciones de bioseguridad se guardan con tres estados, sin convertir observaciones en aprobación oficial. No hay alertas clínicas automatizadas, sincronización o formulación de mínimo costo.
+
+## Mercado y rentabilidad (v0.5.1)
+
+Las referencias iniciales en data/market-prices.json corresponden a la semana 5–11 de diciembre de 2026, publicadas por ¿A cómo? (Radicampo) a partir de DANE–SIPSA. El anexo oficial no se pudo cotejar directamente en el entorno de desarrollo. Se mantiene el origen explícito, la plaza, el tipo de producto y el período; no se muestra como cotización de pollo vivo ni como precio del día. Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co. El botón Actualizar desde GitHub consulta solo el archivo público de mercado y conserva la referencia anterior en caso de error. Las cotizaciones de comprador o alimento deben ser introducidas con fecha, lugar y origen; no se automatiza un precio en pie inexistente en esa serie.
+
+El simulador es independiente del libro de caja para impedir doble conteo. Se ingresan costos completos del ciclo: aves, kg de alimento × precio, otros costos y gastos de venta/procesamiento. Kg comerciales = aves previstas × peso vivo, multiplicado por el rendimiento comercial explícito si se vende producto procesado. Beneficio estimado = ventas + otros ingresos − costos; margen = beneficio / ingresos; retorno = beneficio / costos si positivos; equilibrio = máximo de cero y (costos − otros ingresos) / kg comerciales. El precio objetivo para margen del 10% usa ingresos requeridos = costos / 0,9. Sensibilidad hipotética: precio de venta −10% y alimento +10%; ahorro por precio de compra del alimento −5% con igual cantidad y calidad; negociación de venta +5% sin costos adicionales. Ninguna cifra es una predicción; los costos reales y las condiciones de comercialización deben confirmarse. No se recomienda restringir alimentación ni medidas de bienestar o sanidad. Los escenarios y cotizaciones quedan en localStorage por lote y en las copias JSON.
 
 ## Roadmap propuesto
 
