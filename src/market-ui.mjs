@@ -5,7 +5,7 @@ const fmt=(v,d=0)=>v==null?'—':new Intl.NumberFormat('es-CO',{maximumFractionD
 const money=v=>v==null?'—':fmt(v)+' COP';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const uid=()=>globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-let api,market=null,previousId=null;
+let api,market=null,previousId=null,previousPlan=null;
 const NUMBERS=['birds','weightKg','yieldPct','salePrice','chicksCost','feedKg','feedPrice','otherCosts','sellingCosts','otherIncome'];
 function report(fn){try{fn();}catch(e){api.status(e.message,true);}}
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
@@ -17,11 +17,12 @@ function drawMarket(){
  if(!market){detail.textContent='No hay datos de mercado cargados. Consulta la fuente oficial o registra una cotización propia.';return;}
  const age=Math.floor((Date.parse(today())-Date.parse(market.periodEnd))/86400000);
  detail.append(document.createTextNode('Semana hasta '+market.periodEnd+' · '+(age<0?'Fecha futura: revisar fuente':age>14?'Referencia antigua ('+age+' días)':'Antigüedad: '+age+' días')+' · '+market.source+' · '),link('Abrir fuente',market.sourceUrl));
+ if(market.sourceUrl.includes('radicampo.com'))detail.append(document.createTextNode(' · '),link('Serie de pollo fresco','https://acomo.radicampo.com/precios/pollo-entero-fresco-sin-visceras/'));
  const type=$('market-product').value,term=$('market-region').value.trim().toLocaleLowerCase('es');
  const rows=market.rows.filter(r=>(!type||r.channel===type)&&(!term||r.place.toLocaleLowerCase('es').includes(term))).sort((a,b)=>a.place.localeCompare(b.place));
  for(const r of rows){const tr=cellRow([CHANNELS[r.channel],r.place,fmt(r.min),fmt(r.mean),fmt(r.max)]);const td=el('td'),btn=el('button','Usar como escenario','secondary');btn.type='button';btn.disabled=!api.active()||api.blocked();btn.onclick=()=>report(()=>{
   if(!confirm('Es precio mayorista de producto procesado, no precio en pie. ¿Utilizarlo únicamente como supuesto del escenario?'))return;
-  const f=$('profit-form');f.elements.channel.value=r.channel;f.elements.salePrice.value=r.mean;f.elements.date.value=market.periodEnd;f.elements.place.value=r.place.slice(0,150);f.elements.source.value=(market.source+' | '+market.sourceUrl).slice(0,300);f.elements.yieldPct.value='';syncYield();invalidate();f.scrollIntoView({block:'start'});
+  const f=$('profit-form');f.elements.channel.value=r.channel;f.elements.salePrice.value=r.mean;f.elements.date.value=market.periodEnd;f.elements.place.value=r.place.slice(0,150);const sourceUrl=market.sourceUrl.includes('radicampo.com')&&r.channel==='fresh'?'https://acomo.radicampo.com/precios/pollo-entero-fresco-sin-visceras/':market.sourceUrl;f.elements.source.value=(market.source+' | '+sourceUrl).slice(0,300);f.elements.yieldPct.value='';syncYield();invalidate();f.scrollIntoView({block:'start'});
  });td.append(btn);tr.append(td);body.append(tr);}
  if(!rows.length)body.append(cellRow(['Sin resultados','—','—','—','—','—']));
 }
@@ -41,7 +42,7 @@ function invalidate(){$('profit-output').replaceChildren();$('profit-message').t
 function drawPlan(p){
  const r=evaluatePlan(p);const result=$('profit-output');result.replaceChildren();
  const verdict=el('p',r.profit>0?'Excedente proyectado':r.profit<0?'Pérdida proyectada':'Punto de equilibrio','profit-verdict '+(r.profit<0?'negative':r.profit>0?'positive':'neutral'));result.append(verdict);
- const m=el('div',null,'metrics');metrics(m,[['Kg a vender',fmt(r.saleKg,2)+' kg'],['Ingresos proyectados',money(r.income)],['Costo total del ciclo',money(r.totalCost)],['Beneficio proyectado',money(r.profit)],['Margen sobre ingreso',fmt(r.marginPct,2)+' %'],['Retorno sobre costos',r.returnPct==null?'—':fmt(r.returnPct,2)+' %'],['Costo por kg comercial',money(r.unitCost)],['Precio de equilibrio por kg',money(r.breakEven)],['Precio/kg para margen del 10 %',money(r.targetPrice10)],['Alimento / costo total',r.feedShare==null?'—':fmt(r.feedShare,1)+' %']]);result.append(m);
+ const m=el('div',null,'metrics');metrics(m,[['Kg a vender',fmt(r.saleKg,2)+' kg'],['Ingresos proyectados',money(r.income)],['Costo total del ciclo',money(r.totalCost)],['Beneficio proyectado',money(r.profit)],['Margen sobre ingreso',fmt(r.marginPct,2)+' %'],['Retorno sobre costos',r.returnPct==null?'—':fmt(r.returnPct,2)+' %'],['Costo por kg comercial',money(r.unitCost)],['Precio de equilibrio por kg',money(Math.ceil(r.breakEven))],['Precio/kg para margen del 10 %',money(Math.ceil(r.targetPrice10))],['Alimento / costo total',r.feedShare==null?'—':fmt(r.feedShare,1)+' %']]);result.append(m);
  const cmp=el('div',null,'profit-scenarios');for(const [title,value,description] of [['Base',r.profit,'Con los supuestos ingresados'],['Estrés',r.stress,'Venta −10 %, precio del alimento +10 %'],['Ahorro potencial',r.profit+r.feedSavings,'Precio de compra del alimento −5 %, misma cantidad y calidad'],['Mejor negociación',r.profit+r.priceGain,'Precio de venta +5 %, mismos costos']]){const card=el('article',null,'library-card');card.append(el('h3',title),el('strong',money(value)),el('p',description,'muted'));cmp.append(card);}result.append(el('h3','Sensibilidad del beneficio'),cmp);
  const tips=el('ul',null,'profit-tips');for(const t of recommendations(p,r))tips.append(el('li',t));result.append(el('h3','Recomendaciones condicionadas'),tips,el('p','No es rentabilidad comprobada ni predicción del precio. Incluye el ciclo completo, sin sumar de nuevo los gastos del libro de caja.','muted'));
  $('profit-message').textContent='Escenario guardado en el lote activo. Precio del '+p.date+' · '+p.place+' · '+p.source;
@@ -58,11 +59,12 @@ export function initMarket(callbacks){
  refreshMarket();
 }
 export function renderMarket(lot,blocked){
- const changed=(lot?.id??null)!==previousId;previousId=lot?.id??null;
+ const changed=(lot?.id??null)!==previousId,planChanged=(lot?.profitPlan??null)!==previousPlan;previousId=lot?.id??null;previousPlan=lot?.profitPlan??null;
  for(const name of ['profit-form','quote-form'])for(const e of $(name).elements)e.disabled=!lot||blocked;
  $('profit-use-flock').disabled=$('profit-clear').disabled=!lot||blocked;
- if(changed){
-  $('profit-form').reset();$('quote-form').reset();$('quote-form').elements.date.value=today();$('profit-form').elements.date.value=today();
+ if(changed){$('quote-form').reset();$('quote-form').elements.date.value=today();}
+ if(changed||planChanged){
+  $('profit-form').reset();$('profit-form').elements.date.value=today();
   const p=lot?.profitPlan;if(p)for(const k of [...NUMBERS,'channel','date','place','source'])$('profit-form').elements[k].value=p[k]??'';
   if(p)drawPlan(p);else invalidate();
  }

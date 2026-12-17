@@ -32,7 +32,7 @@ function evaluateChange(p,salePct,feedPct){
 }
 export function validateMarketLot(lot){
  if(lot.marketQuotes!==undefined){require(Array.isArray(lot.marketQuotes),'Cotizaciones inválidas.');const ids=new Set();for(const q of lot.marketQuotes){validateQuote(q);require(!ids.has(q.id),'Cotización duplicada.');ids.add(q.id);}}
- if(lot.profitPlan!=null)validatePlan(lot.profitPlan);
+ if(lot.profitPlan!=null){validatePlan(lot.profitPlan);require(lot.profitPlan.birds<=lot.flock.initialBirds,'Aves previstas exceden las iniciales.');}
  return lot;
 }
 export function validateSnapshot(s){

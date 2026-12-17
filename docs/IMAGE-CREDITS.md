@@ -1,6 +1,6 @@
 # Créditos de fotografías
 
-Las fotos se consultan externamente solo bajo solicitud del usuario. No forman parte de la licencia MIT del código ni están incluidas en el repositorio. No se atribuye una línea genética a la foto genérica. Se presentan sin edición, con ajuste de tamaño de visualización.
+Las fotos de razas se consultan externamente por defecto, con opción de ocultarlas. Las fotos de infraestructura se consultan externamente solo bajo solicitud del usuario. No forman parte de la licencia MIT del código ni están incluidas en el repositorio. No se atribuye una línea genética a la foto genérica. Se presentan sin edición, con ajuste de tamaño de visualización.
 
 | Archivo original | Autor | Licencia |
 |---|---|---|
