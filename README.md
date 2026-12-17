@@ -1,6 +1,6 @@
 # AgroPrecision Open
 
-**Estado: prototipo de campo (0.4.0).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
+**Estado: prototipo de campo (0.5.0).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
 
 ## Qué funciona
 
@@ -17,6 +17,11 @@
 - Catálogo de cuatro líneas comerciales y tres razas tradicionales, con identidad genética por lote y vínculos a las fuentes originales.
 - Fotografías externas opcionales de Wikimedia Commons con atribución y licencia; foto comercial genérica, nunca identificación visual de una línea.
 - Biblioteca de cuatro materias primas con promedios de Feedipedia, conversión de materia seca a base tal cual, calculadora de mezcla ponderada y costo en COP con exportación JSON.
+
+- Navegación por pantallas con menú fijo, scroll independiente y menú móvil.
+- Sanidad por lote: observaciones, vacunaciones realizadas, tratamientos administrados y fechas de seguimiento; ocho fichas educativas enlazadas a ICA/MSD.
+- Inspecciones de bioseguridad con tres estados y evidencia histórica; no equivalen a certificación.
+- Ficha de galpón, inventario, plano simbólico proporcional y densidad calculada; cinco fotografías externas opcionales con créditos.
 
 ## Ejecutar localmente
 
@@ -55,9 +60,17 @@ Las fichas se documentan en src/catalog.mjs (Aviagen, Cobb, Hubbard, The Livesto
 
 Las referencias de composición se almacenan en src/nutrition.mjs: Feedipedia, tablas de maíz de Centro/Sudamérica, harina de soya tipo 48, sorgo todos los tipos y salvado de trigo, consultadas el 2026-12-16. MS % tal cual, PB/FDN/FDA % MS, Ca y P total g/kg MS. Para aproximar el porcentaje tal cual, multiplicar el porcentaje MS por la fracción de materia seca; para minerales, convertir primero g/kg a %. Son productos de promedios tabulares y no mediciones del mismo lote. Los restantes nutrientes se dejan sin valor; el usuario introduce datos con fuente. La mezcla usa cantidades tal cual; composición = suma(kg × valor) / kg total. Si un ingrediente incluido carece de un valor, el nutriente no se calcula y se muestra cobertura de masa. El costo requiere precios de todos los ingredientes incluidos. No se calculan requisitos ni recomendaciones, no se garantiza una dieta equilibrada, no se optimiza ni se evalúa inocuidad. El borrador de mezcla no se persiste: exportar JSON antes de recargar.
 
+## Sanidad, bioseguridad e infraestructura (v0.5)
+
+Se mantiene el almacén local v2; los nuevos campos opcionales por lote (housing, healthEvents, biosecurityChecks) son compatibles con copias anteriores y se incluyen en la copia completa JSON. Los datos sanitarios no se publican ni se envían a servidores. Los eventos son registros de observaciones o intervenciones realizadas, no diagnóstico ni prescripción; no duplican el conteo de bajas. Las fechas de seguimiento no generan alertas automáticas. Las fichas de enfermedades citan páginas ICA y MSD en src/farm-library.mjs; las ilustraciones son esquemas originales y no fotografías clínicas. Las fotografías de instalaciones se cargan externamente bajo solicitud. Véase docs/IMAGE-CREDITS.md.
+
+Fuentes: ICA, Newcastle (https://www.ica.gov.co/micrositios/newcastle); ICA, medidas de prevención de influenza aviar (https://www.ica.gov.co/noticias/ica-medidas-prevencion-influenza-aviar); ICA, Resolución 3652 de 2014 (https://www.ica.gov.co/normatividad/normas-ica/resoluciones-oficinas-nacionales/2014/2014r3652); Manual Veterinario MSD, páginas de Gumboro, Marek, coccidiosis, bronquitis infecciosa, salmonelosis y colibacilosis enlazadas en la biblioteca. Consulta: 2026-12-17. No se reproduce un protocolo legal completo ni se afirma conformidad normativa.
+
+Área útil = largo útil × ancho útil; aves/m² = aves vivas registradas / área útil; kg/m² = biomasa viva estimada / área útil; aves por equipo = aves vivas / unidades registradas, solo si el divisor es positivo. No se estima capacidad óptima ni se indican límites de densidad. Una ficha describe el área asignada al lote activo; no agrega otros lotes que pudieran compartir el galpón. El esquema es proporcional a las dimensiones, con iconos simbólicos limitados, y no es un plano de construcción. Las inspecciones de bioseguridad se guardan con tres estados, sin convertir observaciones en aprobación oficial. No hay alertas clínicas automatizadas, sincronización o formulación de mínimo costo.
+
 ## Roadmap propuesto
 
-1. Avicultura: piloto de campo, retroalimentación, uniformidad y registros sanitarios.
+1. Avicultura: piloto de campo, uniformidad y validación de sanidad e infraestructura; fotografías clínicas con licencias verificadas.
 2. Validar los módulos de costos, registros ambientales y comparador de peso; nutrición con fuentes verificadas.
 3. Modelo de datos compartido para bovinos, porcinos y otras especies.
 4. Registros ambientales y sensores, integración con agricultura de precisión.

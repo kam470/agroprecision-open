@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateHouse,housingMetrics,validateEvent,validateInspection,inspectionCounts,BIO_ITEMS,validDate} from '../src/farm.mjs';
+import {emptyState,addLot,updateLot,validateState} from '../src/management.mjs';
+import {DISEASES,FARM_PHOTOS} from '../src/farm-library.mjs';
+const h={name:'Synthetic house',type:'open',lengthM:10,widthM:5,heightM:null,feeders:10,drinkers:5,heaters:null,fans:0,litter:'',ventilation:'',lighting:'',notes:''};
+const f={name:'Synthetic flock',initialBirds:300,initialAge:7,initialWeightG:200};
+const event={id:'e1',type:'observation',date:'2026-12-17',age:8,affected:2,subject:'Synthetic observation',signs:'',product:'',dose:'',route:'',responsible:'',notes:'',followUp:''};
+const inspection={id:'i1',date:'2026-12-17',notes:'',items:Object.fromEntries(BIO_ITEMS.map(([k],i)=>[k,i===0?'yes':i===1?'no':'unknown']))};
+test('area, live biomass density and equipment ratios',()=>assert.deepEqual(housingMetrics(h,{birds:300,biomassKg:750}),{areaM2:50,birdsPerM2:6,kgPerM2:15,birdsPerFeeder:30,birdsPerDrinker:60}));
+test('unknown biomass and absent equipment do not imply zero',()=>{const m=housingMetrics({...h,feeders:0,drinkers:null},{birds:0,biomassKg:null});assert.equal(m.kgPerM2,null);assert.equal(m.birdsPerM2,0);assert.equal(m.birdsPerFeeder,null);assert.equal(m.birdsPerDrinker,null);});
+test('housing rejects impossible dimensions and counts',()=>{for(const patch of [{lengthM:0},{widthM:-1},{feeders:1.5},{fans:-1},{type:'unknown'}])assert.throws(()=>validateHouse({...h,...patch}));});
+test('health dates and affected birds validated',()=>{assert.ok(validDate('2024-02-29'));assert.ok(!validDate('2026-02-29'));assert.doesNotThrow(()=>validateEvent(event,300));for(const patch of [{affected:301},{followUp:'2026-12-16'},{date:'2026-02-30'},{subject:''}])assert.throws(()=>validateEvent({...event,...patch},300));});
+test('biosecurity keeps unassessed separate from compliance',()=>{assert.deepEqual(inspectionCounts(inspection),{yes:1,no:1,unknown:7});assert.throws(()=>validateInspection({...inspection,items:{}}));});
+test('old lots, backup round trip and independent farm records',()=>{let s=addLot(emptyState(),'a',f);s=addLot(s,'b',{...f,name:'Other'});assert.doesNotThrow(()=>validateState(s));s=updateLot(s,'a',{housing:h,healthEvents:[event],biosecurityChecks:[inspection]});assert.deepEqual(validateState(JSON.parse(JSON.stringify(s))),s);assert.equal(s.lots[1].housing,undefined);assert.throws(()=>updateLot(s,'a',{healthEvents:[event,event]}));assert.throws(()=>updateLot(s,'a',{biosecurityChecks:[inspection,inspection]}));});
+test('library sources and photo credits available',()=>{assert.equal(DISEASES.length,8);for(const d of DISEASES)assert.ok(d.url.startsWith('https://')&&d.agent&&d.signs);assert.equal(FARM_PHOTOS.length,5);for(const p of FARM_PHOTOS)assert.ok(p.author&&p.license&&p.licenseUrl.startsWith('https://'));});
