@@ -16,7 +16,8 @@ function drawCatalog(){
  $('broiler-photo').replaceChildren(photo('broiler'));
  for(const g of GENETICS.filter(g=>filter==='all'||g.kind===filter)){
   const card=el('article',null,'library-card');
-  card.append(photo(g.photo||'broiler'));if(!g.photo)card.append(el('p','Fotografía genérica de engorde · no identifica esta línea','muted'));
+  if(g.photo){card.append(photo(g.photo));}
+  else{const visual=el('div',null,'commercial-visual '+g.id);const display={ross308:['R','308 / FF','AVIAGEN'],ross308ap:['R','308 AP','AVIAGEN'],cobb500:['C','500','COBB'],hubbard:['H','EFFICIENCY PLUS','HUBBARD']}[g.id]??['AP',g.name,'LÍNEA COMERCIAL'];visual.append(el('span',display[0],'commercial-initial'),el('strong',display[1]),el('small',display[2]+' · IDENTIFICACIÓN TIPOGRÁFICA'));card.append(visual,el('p','Consulta imágenes y datos en la ficha original del fabricante. No se atribuye una fotografía sin verificar.','muted'));}
   card.append(el('p',g.kind==='commercial'?'LÍNEA COMERCIAL':'RAZA TRADICIONAL','eyebrow small'),el('h3',g.name),el('p',g.purpose,'catalog-purpose'),el('p',g.description),el('p',g.referenceId?'Comparador de crecimiento disponible':'Sin curva de crecimiento incorporada','muted'),link(g.source,g.url));
   grid.append(card);
  }

@@ -18,6 +18,9 @@ class MarketRefreshTests(unittest.TestCase):
         self.assertEqual(len(extract(rows)),2)
         self.assertEqual(price("11.533"),11533)
         self.assertIsNone(price("n.d."))
+    def test_real_annex_two_row_header(self):
+        rows=[["Producto","Mercado mayorista","          Pesos por kilogramo",None,None,"Tendencia*",None],[None,None,"Mínimo","Máximo","Medio",None,None],["Pollo entero congelado sin vísceras","Barranquilla, Barranquillita",9100,9200,9167,"+",None],[None,"Cali, Santa Elena",11000,11400,11250,"+",None],["Pechuga de pollo","Cali, Santa Elena",15000,16000,15500,"+",None],[None,"Plaza X",10000,13000,11500,None,None],["Pollo entero fresco sin vísceras","Palmira (Valle del Cauca)",11200,11200,11200,"-",None]]
+        self.assertEqual([(r["channel"],r["place"],r["mean"]) for r in extract(rows)],[("frozen","Barranquilla, Barranquillita",9167),("frozen","Cali, Santa Elena",11250),("fresh","Palmira (Valle del Cauca)",11200)])
     def test_incomplete_or_conflicting_data_does_not_publish(self):
         rows=[["Producto","Mercado","Mínimo","Máximo","Promedio"],["Pollo entero fresco sin vísceras","Plaza A",10000,13000,11500]]
         with self.assertRaises(ValueError):

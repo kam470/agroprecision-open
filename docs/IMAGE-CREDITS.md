@@ -20,3 +20,12 @@ Las fotos de razas se consultan externamente por defecto, con opción de ocultar
 | [Poultry_Houses.jpg](https://commons.wikimedia.org/wiki/File:Poultry_Houses.jpg) | Alabama Extension / Janet Guynn | CC0 1.0 |
 
 No se copian fotografías clínicas del Manual Veterinario MSD: se enlazan las páginas originales. Los esquemas SVG sanitarios y del galpón son ilustraciones del proyecto bajo MIT.
+
+## Nuevas imágenes de razas (v0.5.2)
+
+| Archivo original | Autor | Licencia |
+|---|---|---|
+| [Light Sussex Hen.jpg](https://commons.wikimedia.org/wiki/File:Light_Sussex_Hen.jpg) | Smudger94 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [ARS-White Leghorn hen.jpg](https://commons.wikimedia.org/wiki/File:ARS-White_Leghorn_hen.jpg) | Stephen Ausmus / USDA ARS | Dominio público (EE. UU.) |
+
+La foto genérica de engorde aparece una sola vez en el catálogo, no en cada ficha comercial. Se enlazan las fichas originales de los fabricantes sin reproducir sus imágenes no licenciadas.

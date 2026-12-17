@@ -1,6 +1,6 @@
 # AgroPrecision Open
 
-**Estado: prototipo de campo (0.5.1).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
+**Estado: prototipo de campo (0.5.2).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
 
 ## Qué funciona
 
@@ -14,7 +14,7 @@
 - Registro opcional de fase del alimento, agua, temperatura y humedad, sin asumir valores omitidos.
 - Libro de ingresos y egresos en COP por lote; exportación CSV y copias JSON completas con restauración validada.
 
-- Catálogo de cuatro líneas comerciales y tres razas tradicionales, con identidad genética por lote y vínculos a las fuentes originales.
+- Catálogo de cuatro líneas comerciales y cinco razas tradicionales, con identidad genética por lote y vínculos a las fuentes originales.
 - Fotografías externas opcionales de Wikimedia Commons con atribución y licencia; foto comercial genérica, nunca identificación visual de una línea.
 - Biblioteca de cuatro materias primas con promedios de Feedipedia, conversión de materia seca a base tal cual, calculadora de mezcla ponderada y costo en COP con exportación JSON.
 
@@ -23,7 +23,7 @@
 - Inspecciones de bioseguridad con tres estados y evidencia histórica; no equivalen a certificación.
 - Ficha de galpón, inventario, plano simbólico proporcional y densidad calculada; cinco fotografías externas opcionales con créditos.
 
-- Catálogo de razas con fotografías externas visibles y opción de ocultarlas; cada línea comercial usa una foto genérica identificada como tal cuando no hay fotografía verificable de esa línea.
+- Catálogo de razas con fotografías externas visibles y opción de ocultarlas; una sola foto general de engorde y tarjetas tipográficas diferenciadas para las líneas comerciales sin imagen verificada.
 - Mercado y rentabilidad: referencias fechadas por plaza y presentación; cotizaciones locales guardadas por lote; estimación de beneficio, costo, equilibrio, margen y sensibilidad, con recomendaciones condicionadas.
 
 ## Ejecutar localmente
@@ -73,9 +73,15 @@ Fuentes: ICA, Newcastle (https://www.ica.gov.co/micrositios/newcastle); ICA, med
 
 ## Mercado y rentabilidad (v0.5.1)
 
-Las referencias iniciales en data/market-prices.json corresponden a la semana 5–11 de diciembre de 2026, publicadas por ¿A cómo? (Radicampo) a partir de DANE–SIPSA. El anexo oficial no se pudo cotejar directamente en el entorno de desarrollo. Se mantiene el origen explícito, la plaza, el tipo de producto y el período; no se muestra como cotización de pollo vivo ni como precio del día. Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co. El botón Actualizar desde GitHub consulta solo el archivo público de mercado y conserva la referencia anterior en caso de error. Las seis filas de la referencia inicial pueden verificarse por presentación en https://acomo.radicampo.com/precios/pollo-entero-congelado-sin-visceras/ y https://acomo.radicampo.com/precios/pollo-entero-fresco-sin-visceras/. El flujo GitHub Actions Update weekly DANE market references intenta actualizar el anexo oficial los viernes y sábados a las 18:30 de Colombia y admite ejecución manual. scripts/refresh_market.py valida dominio, fecha, nombres exactos de los dos productos, cabeceras, rangos de precios y cobertura mínima antes de reemplazar el JSON. Si el DANE cambia el formato, no responde o la extracción no puede validarse, la ejecución falla y conserva la última referencia. Las pruebas del analizador son sintéticas; la primera descarga real aún debe comprobarse. No implica actualización en tiempo real. No se procesan datos de lotes ni se usa una API de pago. Las cotizaciones de comprador o alimento deben ser introducidas con fecha, lugar y origen; no se automatiza un precio en pie inexistente en esa serie.
+Las referencias iniciales en data/market-prices.json corresponden a la semana 5–11 de diciembre de 2026, publicadas por ¿A cómo? (Radicampo) a partir de DANE–SIPSA. El anexo oficial no se pudo cotejar directamente en el entorno de desarrollo. Se mantiene el origen explícito, la plaza, el tipo de producto y el período; no se muestra como cotización de pollo vivo ni como precio del día. Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co. El botón Actualizar desde GitHub consulta solo el archivo público de mercado y conserva la referencia anterior en caso de error. Las 24 filas de la referencia inicial pueden verificarse por presentación en https://acomo.radicampo.com/precios/pollo-entero-congelado-sin-visceras/ y https://acomo.radicampo.com/precios/pollo-entero-fresco-sin-visceras/. El flujo GitHub Actions Update weekly DANE market references intenta actualizar el anexo oficial los viernes y sábados a las 18:30 de Colombia y admite ejecución manual. scripts/refresh_market.py valida dominio, fecha, nombres exactos de los dos productos, cabeceras, rangos de precios y cobertura mínima antes de reemplazar el JSON. Si el DANE cambia el formato, no responde o la extracción no puede validarse, la ejecución falla y conserva la última referencia. Las pruebas del analizador son sintéticas; la primera descarga real aún debe comprobarse. No implica actualización en tiempo real. No se procesan datos de lotes ni se usa una API de pago. Las cotizaciones de comprador o alimento deben ser introducidas con fecha, lugar y origen; no se automatiza un precio en pie inexistente en esa serie.
 
 El simulador es independiente del libro de caja para impedir doble conteo. Se ingresan costos completos del ciclo: aves, kg de alimento × precio, otros costos y gastos de venta/procesamiento. Kg comerciales = aves previstas × peso vivo, multiplicado por el rendimiento comercial explícito si se vende producto procesado. Beneficio estimado = ventas + otros ingresos − costos; margen = beneficio / ingresos; retorno = beneficio / costos si positivos; equilibrio = máximo de cero y (costos − otros ingresos) / kg comerciales. El precio objetivo para margen del 10% usa ingresos requeridos = costos / 0,9. Sensibilidad hipotética: precio de venta −10% y alimento +10%; ahorro por precio de compra del alimento −5% con igual cantidad y calidad; negociación de venta +5% sin costos adicionales. Ninguna cifra es una predicción; los costos reales y las condiciones de comercialización deben confirmarse. No se recomienda restringir alimentación ni medidas de bienestar o sanidad. Los escenarios y cotizaciones quedan en localStorage por lote y en las copias JSON.
+
+## Consulta territorial y catálogo (v0.5.2)
+
+El selector incluye los 32 departamentos y Bogotá D.C. Los municipios se derivan de las plazas publicadas mediante un mapa explícito de nombres (src/market-geo.mjs), con El Tambo (Cauca) como opción sin cotización cuando no hay datos; no es un directorio completo de municipios. Los nombres sin clasificación no se asignan por aproximación. El municipio es el nombre reportado por SIPSA, que puede diferir de la localización física de una plaza metropolitana. Referencia: DANE DIVIPOLA https://www.datos.gov.co/Mapas-Nacionales/DIVIPOLA-C-digos-municipios/gdxc-w37w. Los filtros separan departamento, municipio, presentación y plaza; no se inventan precios donde faltan datos. Se amplió el respaldo fechado al 11 de diciembre de 2026 a las 24 cotizaciones (13 fresco, 11 congelado) publicadas por Radicampo. El lector del anexo oficial ahora reconoce el encabezado de dos filas con Mercado mayorista y Pesos por kilogramo; una actualización validada reemplaza el respaldo con la fuente oficial. La consulta mantiene fecha y fuente visibles.
+
+El catálogo añade Sussex y Leghorn con fotografías independientes y referencias de The Livestock Conservancy. Cada raza tradicional usa su propia fotografía. La foto genérica de engorde se reserva para el encabezado. Las fichas comerciales usan una representación tipográfica propia, no una foto ni un logo oficial; se enlaza al fabricante. Las imágenes usan rutas originales de Wikimedia y mantienen créditos/licencias en docs/IMAGE-CREDITS.md. 
 
 ## Roadmap propuesto
 

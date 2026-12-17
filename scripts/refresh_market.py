@@ -107,7 +107,7 @@ def header(row):
         return None
     combined=find(r"productos?\s+y\s+mercados?")
     prod=find(r"productos?|articulos?|nombre del producto")
-    plaza=find(r"mercados?|plazas?|fuentes?|mercados mayoristas")
+    plaza=find(r"mercados?(?: mayoristas?)?|plazas?|fuentes?")
     if combined is None and (prod is None or plaza is None):
         return None
     return (combined,prod,plaza,low,mid,high)
@@ -117,10 +117,29 @@ def extract(rows):
     indices=None
     current=None
     records=[]
+    pending_header=None
     for row in rows:
+        # DANE weekly annex uses a merged parent heading "Pesos por kilogramo"
+        # above separate minimum, maximum and mean column labels.
+        labels=[normalized(v) for v in row]
+        if any(x in ("producto","productos") for x in labels) and any(x in ("mercado mayorista","mercados mayoristas","mercado","mercados") for x in labels) and "pesos por kilogramo" in labels:
+            pending_header=row
+            indices=None
+            current=None
+            continue
+        if pending_header is not None:
+            width=max(len(row),len(pending_header))
+            merged=tuple((row[i] if i<len(row) and normalized(row[i]) else pending_header[i] if i<len(pending_header) else None) for i in range(width))
+            pending_header=None
+            new=header(merged)
+            if new:
+                indices=new
+                current=None
+                continue
         new=header(row)
         if new:
             indices=new
+            current=None
             continue
         if indices is None:
             continue
@@ -200,7 +219,7 @@ def main():
         for sheet in book.worksheets:
             sample=[]
             for i,row in enumerate(sheet.iter_rows(values_only=True)):
-                if i<10:
+                if i<13:
                     sample.append((i+1,tuple(str(v)[:100] for v in row[:15])))
                 if any(product(v) for v in row):
                     sample.append(("target",i+1,tuple(str(v)[:100] for v in row[:15])))

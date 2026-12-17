@@ -7,45 +7,171 @@
   "rows": [
     {
       "channel": "frozen",
-      "place": "Cali, Galería Alameda",
-      "mean": 11533,
-      "min": 11400,
-      "max": 11600
+      "place": "Valledupar, Mercado Nuevo",
+      "min": 8500,
+      "mean": 8700,
+      "max": 8900
+    },
+    {
+      "channel": "frozen",
+      "place": "Cartagena, Bazurto",
+      "min": 8800,
+      "mean": 9075,
+      "max": 9300
+    },
+    {
+      "channel": "frozen",
+      "place": "Barranquilla, Barranquillita",
+      "min": 9100,
+      "mean": 9167,
+      "max": 9200
+    },
+    {
+      "channel": "frozen",
+      "place": "Barranquilla, Granabastos",
+      "min": 9200,
+      "mean": 9200,
+      "max": 9200
+    },
+    {
+      "channel": "frozen",
+      "place": "Santa Marta (Magdalena)",
+      "min": 8700,
+      "mean": 9350,
+      "max": 10000
+    },
+    {
+      "channel": "frozen",
+      "place": "Montería, Mercado del Sur",
+      "min": 9300,
+      "mean": 9550,
+      "max": 9800
     },
     {
       "channel": "frozen",
       "place": "Cali, Santa Elena",
-      "mean": 11250,
       "min": 11000,
+      "mean": 11250,
       "max": 11400
     },
     {
       "channel": "frozen",
+      "place": "Cali, Galería Alameda",
+      "min": 11400,
+      "mean": 11533,
+      "max": 11600
+    },
+    {
+      "channel": "frozen",
       "place": "Popayán, Plaza de mercado del barrio Bolívar",
-      "mean": 11867,
       "min": 11600,
+      "mean": 11867,
       "max": 12000
+    },
+    {
+      "channel": "frozen",
+      "place": "Medellín, Central Mayorista de Antioquia",
+      "min": 14000,
+      "mean": 14550,
+      "max": 15000
+    },
+    {
+      "channel": "frozen",
+      "place": "Medellín, Plaza Minorista \"José María Villa\"",
+      "min": 14500,
+      "mean": 14700,
+      "max": 15000
+    },
+    {
+      "channel": "fresh",
+      "place": "Villavicencio, CAV",
+      "min": 10000,
+      "mean": 10600,
+      "max": 11400
+    },
+    {
+      "channel": "fresh",
+      "place": "Ibagué, Plaza La 21",
+      "min": 10600,
+      "mean": 10867,
+      "max": 11000
+    },
+    {
+      "channel": "fresh",
+      "place": "Bogotá, Plaza Las Flores",
+      "min": 10000,
+      "mean": 10875,
+      "max": 11500
+    },
+    {
+      "channel": "fresh",
+      "place": "Sincelejo, Nuevo Mercado",
+      "min": 10500,
+      "mean": 10875,
+      "max": 11000
+    },
+    {
+      "channel": "fresh",
+      "place": "Cúcuta, Cenabastos",
+      "min": 10700,
+      "mean": 11083,
+      "max": 11400
     },
     {
       "channel": "fresh",
       "place": "Palmira (Valle del Cauca)",
-      "mean": 11200,
       "min": 11200,
+      "mean": 11200,
       "max": 11200
     },
     {
       "channel": "fresh",
-      "place": "Tuluá (Valle del Cauca)",
-      "mean": 16050,
-      "min": 16000,
-      "max": 16100
+      "place": "Bogotá, Frigorífico Guadalupe",
+      "min": 10000,
+      "mean": 11250,
+      "max": 12500
     },
     {
       "channel": "fresh",
       "place": "Pasto, El Potrerillo",
-      "mean": 12700,
       "min": 12700,
+      "mean": 12700,
       "max": 12700
+    },
+    {
+      "channel": "fresh",
+      "place": "Bogotá, Carnes barrio María Paz",
+      "min": 12000,
+      "mean": 13000,
+      "max": 15000
+    },
+    {
+      "channel": "fresh",
+      "place": "Bogotá, Paloquemao",
+      "min": 13000,
+      "mean": 14375,
+      "max": 16000
+    },
+    {
+      "channel": "fresh",
+      "place": "Bogotá, Frigorífico Ble Ltda.",
+      "min": 14600,
+      "mean": 14867,
+      "max": 15000
+    },
+    {
+      "channel": "fresh",
+      "place": "Tuluá (Valle del Cauca)",
+      "min": 16000,
+      "mean": 16050,
+      "max": 16100
+    },
+    {
+      "channel": "fresh",
+      "place": "Armenia, Mercar",
+      "min": 18000,
+      "mean": 18000,
+      "max": 18000
     }
   ]
 }
