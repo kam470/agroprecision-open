@@ -195,6 +195,18 @@ def main():
     book=load_workbook(io.BytesIO(content),read_only=True,data_only=True)
     try:
         rows=combine(sheet.iter_rows(values_only=True) for sheet in book.worksheets)
+    except ValueError:
+        # Diagnostics only for the public DANE workbook, never local farm data.
+        for sheet in book.worksheets:
+            sample=[]
+            for i,row in enumerate(sheet.iter_rows(values_only=True)):
+                if i<10:
+                    sample.append((i+1,tuple(str(v)[:100] for v in row[:15])))
+                if any(product(v) for v in row):
+                    sample.append(("target",i+1,tuple(str(v)[:100] for v in row[:15])))
+                    break
+            print("Workbook layout:",sheet.title,sample,flush=True)
+        raise
     finally:
         book.close()
     payload={"periodStart":start.isoformat(),"periodEnd":end.isoformat(),"source":"DANE–SIPSA · anexo semanal (extracción automática)", "sourceUrl":url,"officialUrl":LISTING+str(end.year),"rows":rows}
