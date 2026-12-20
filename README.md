@@ -1,6 +1,24 @@
 # AgroPrecision Open
 
-**Estado: prototipo de campo (0.5.3).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Tests](https://github.com/kam470/agroprecision-open/actions/workflows/ci.yml/badge.svg)](https://github.com/kam470/agroprecision-open/actions/workflows/ci.yml) [![Live demo](https://img.shields.io/badge/Demo-Online-24664b)](https://kam470.github.io/agroprecision-open/)
+
+**Open-source agricultural management and decision-support software for small producers, students and researchers, with an initial focus on poultry production in Latin America.**
+
+[Live demo / Probar la plataforma](https://kam470.github.io/agroprecision-open/) · [Contribute / Colaborar](CONTRIBUTING.md) · [MIT license / Licencia](LICENSE)
+
+## About the project
+
+AgroPrecision Open brings poultry flock records, growth benchmarks, nutrition analysis, health and biosecurity records, housing management and economic simulations into a lightweight browser application. It integrates official Colombian DANE–SIPSA wholesale market data through automated updates, with source dates and geographic filters.
+
+The project aims to make agricultural management tools more accessible to small producers who may not have access to specialized proprietary software. It runs without a paid API or a backend account; farm records are stored locally in the browser and can be exported.
+
+**Development status:** early-stage prototype (v0.5.3), actively maintained. The public demo has been deployed and its calculations are covered by automated tests. External adoption and field validation have not yet been established. Mobile layout improvements remain in progress. Economic scenarios are not guarantees, and the application does not replace professional agricultural or veterinary advice.
+
+## Sobre el proyecto
+
+AgroPrecision Open es una plataforma de código abierto para apoyar la gestión productiva de pequeños y medianos productores, estudiantes e investigadores agropecuarios. Su primera etapa está orientada a pollos de engorde. Integra registros de producción, referencias genéticas, análisis de nutrición, sanidad, bioseguridad, infraestructura y simulaciones de rentabilidad, con actualización automatizada de precios mayoristas oficiales de Colombia (DANE–SIPSA).
+
+El objetivo es reducir barreras de acceso a herramientas de gestión agropecuaria, especialmente en América Latina. Es un prototipo en desarrollo activo, con demostración pública y pruebas automatizadas; aún no cuenta con adopción externa ni validación de campo demostradas.
 
 ## Colaboración y validación
 
@@ -32,7 +50,7 @@ AgroPrecision Open es un proyecto en desarrollo temprano. Buscamos retroalimenta
 
 ## Demostración pública (GitHub Pages)
 
-Dirección prevista: https://kam470.github.io/agroprecision-open/ (requiere activar GitHub Pages por primera vez y confirmar el despliegue). En Settings > Pages, selecciona GitHub Actions como Source; después ejecuta el flujo Publish AgroPrecision on GitHub Pages desde Actions si no se inicia automáticamente. El flujo comprueba las pruebas y publica únicamente los archivos estáticos de la aplicación, imágenes con licencia, referencias públicas de mercado y créditos. Se vuelve a desplegar en cambios de main y tras una actualización oficial de mercado exitosa. No se publican los registros de lotes del navegador. La dirección pública y localhost son orígenes distintos: para mover datos propios, exporta una copia JSON y restáurala únicamente en un navegador de confianza. No hay cuentas de usuario, sincronización ni almacenamiento centralizado.
+**Demostración publicada:** https://kam470.github.io/agroprecision-open/ . El despliegue de GitHub Pages se completó correctamente el 20 de diciembre de 2026 ([ejecución de publicación](https://github.com/kam470/agroprecision-open/actions/runs/50668603334)). GitHub Actions está configurado como fuente de publicación. El flujo comprueba las pruebas y publica únicamente los archivos estáticos de la aplicación, imágenes con licencia, referencias públicas de mercado y créditos. Se vuelve a desplegar en cambios de main y tras una actualización oficial de mercado exitosa. No se publican los registros de lotes del navegador. La dirección pública y localhost son orígenes distintos: para mover datos propios, exporta una copia JSON y restáurala únicamente en un navegador de confianza. No hay cuentas de usuario, sincronización ni almacenamiento centralizado.
 
 ## Ejecutar localmente
 
