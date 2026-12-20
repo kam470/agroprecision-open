@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "activeId": "demo-10",
+  "lots": [
+    {
+      "id": "demo-10",
+      "flock": {
+        "name": "DEMO SINTETICO - no datos de campo",
+        "initialBirds": 10,
+        "initialAge": 7,
+        "initialWeightG": 200,
+        "geneticId": "",
+        "referenceId": ""
+      },
+      "records": [
+        {
+          "age": 8,
+          "weightG": 250,
+          "feedKg": 0.5,
+          "deaths": 0,
+          "waterL": 1.2,
+          "temperatureC": 28,
+          "humidityPct": 65,
+          "phase": "starter"
+        },
+        {
+          "age": 9,
+          "weightG": 300,
+          "feedKg": 0.6,
+          "deaths": 0,
+          "waterL": 1.3,
+          "temperatureC": 27,
+          "humidityPct": 64,
+          "phase": "starter"
+        }
+      ],
+      "transactions": [
+        {
+          "id": "demo-t1",
+          "kind": "expense",
+          "category": "chicks",
+          "date": "2026-12-16",
+          "amountCOP": 30000,
+          "note": "Supuesto ficticio"
+        },
+        {
+          "id": "demo-t2",
+          "kind": "expense",
+          "category": "feed",
+          "date": "2026-12-17",
+          "amountCOP": 2200,
+          "note": "Supuesto ficticio"
+        }
+      ],
+      "housing": {
+        "name": "Galpon de demostracion",
+        "type": "open",
+        "lengthM": 2,
+        "widthM": 2,
+        "heightM": null,
+        "feeders": 2,
+        "drinkers": 2,
+        "heaters": null,
+        "fans": null,
+        "litter": "Ejemplo",
+        "ventilation": "Natural",
+        "lighting": "Sin medicion",
+        "notes": "Dimensiones ficticias, no recomendacion"
+      },
+      "healthEvents": [],
+      "biosecurityChecks": [],
+      "marketQuotes": [],
+      "profitPlan": {
+        "channel": "live",
+        "birds": 10,
+        "weightKg": 2.5,
+        "yieldPct": null,
+        "salePrice": 8000,
+        "date": "2026-12-18",
+        "place": "Municipio ficticio",
+        "source": "Supuesto educativo, no cotizacion real",
+        "chicksCost": 30000,
+        "feedKg": 45,
+        "feedPrice": 2000,
+        "otherCosts": 20000,
+        "sellingCosts": 10000,
+        "otherIncome": 0
+      }
+    }
+  ]
+}

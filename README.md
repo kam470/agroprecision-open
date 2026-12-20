@@ -6,6 +6,16 @@
 
 [Live demo / Probar la plataforma](https://kam470.github.io/agroprecision-open/) · [Contribute / Colaborar](CONTRIBUTING.md) · [MIT license / Licencia](LICENSE)
 
+## Quick evaluation / Evaluación rápida
+
+- [Try the public app](https://kam470.github.io/agroprecision-open/).
+- [Reproduce a synthetic example with expected results](docs/DEMO.md).
+- [Read the technical architecture and limitations](docs/ARCHITECTURE.md).
+- [Review the proposed roadmap](ROADMAP.md).
+- [Report a bug or share genuine feedback](https://github.com/kam470/agroprecision-open/issues/new/choose).
+
+The synthetic example is a test fixture, not evidence of field use. Import only in a separate browser profile or after exporting a backup.
+
 ## About the project
 
 AgroPrecision Open brings poultry flock records, growth benchmarks, nutrition analysis, health and biosecurity records, housing management and economic simulations into a lightweight browser application. It integrates official Colombian DANE–SIPSA wholesale market data through automated updates, with source dates and geographic filters.
