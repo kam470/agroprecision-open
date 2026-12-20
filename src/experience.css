@@ -143,3 +143,7 @@ body.mobile-menu-open{overflow:hidden}
 @supports(height:100dvh){.sidebar{height:calc(100dvh - var(--actual-top-height,var(--top-height)));max-height:calc(100dvh - var(--actual-top-height,var(--top-height)))}}
 .sidebar>*{flex-shrink:0}
 @media(max-width:900px){.sidebar{position:fixed;bottom:auto;display:flex;flex-direction:column;align-items:stretch}.sidebar.open{overflow-y:auto;touch-action:pan-y}}
+
+/* Prevent the legacy mobile flex-wrap rule from creating sideways columns. */
+.sidebar{flex-wrap:nowrap;align-content:stretch;align-items:stretch}
+.sidebar>*{flex-shrink:0}

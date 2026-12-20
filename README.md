@@ -2,6 +2,10 @@
 
 **Estado: prototipo de campo (0.5.3).** Plataforma de código abierto para apoyar el registro productivo de pequeños y medianos productores, estudiantes e investigadores agropecuarios. La primera versión está orientada a pollos de engorde. No se afirma que el software tenga usuarios, validación de campo ni adopción demostrada.
 
+## Colaboración y validación
+
+AgroPrecision Open es un proyecto en desarrollo temprano. Buscamos retroalimentación técnica de productores, estudiantes, profesionales y desarrolladores; aún no afirmamos adopción externa ni validación productiva. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para reproducir errores, proponer cambios y aportar fuentes. Los precios mayoristas importados son referencias de producto procesado, no cotizaciones de pollo en pie. Las recomendaciones económicas son escenarios, no garantías de rentabilidad.
+
 ## Qué funciona
 
 - Configuración de múltiples lotes independientes y registro por día de edad, con peso medio, consumo real y bajas.
@@ -40,7 +44,7 @@ python -m http.server 8000
 
 Abre http://localhost:8000 en el navegador. En Windows puede usarse `py -m http.server 8000`. Para ejecutar las pruebas, instala Node.js 20+ y ejecuta `npm test`.
 
-También se puede publicar gratuitamente como sitio estático con GitHub Pages: en Settings > Pages, elige Deploy from a branch, rama `main`, carpeta `/ (root)`. La disponibilidad del servicio depende de la configuración de la cuenta.
+Para publicar la demostración oficial, sigue el flujo de GitHub Actions descrito en la sección de demostración pública. La disponibilidad del servicio depende de la configuración de la cuenta.
 
 ## Indicadores y límites
 
