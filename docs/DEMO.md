@@ -1,13 +1,13 @@
 # Reproducible demo / Demostración reproducible
 
-AgroPrecision Open v0.5.3 is an early-stage poultry management prototype. This example is **entirely synthetic**. It is not an observation from a farm, a recommended feeding or housing plan, or evidence of profitability.
+AgroPrecision Open v0.5.4 is an early-stage poultry management prototype. This example is **entirely synthetic**. It is not an observation from a farm, a recommended feeding or housing plan, or evidence of profitability.
 
 ## Try it
 
 1. Open the [public demo](https://kam470.github.io/agroprecision-open/) in a separate browser profile or private window to avoid replacing your records.
 2. Download [demo-flock.json](../examples/demo-flock.json) (use GitHub's raw/download control).
 3. Open **Historial y copias → Restaurar copia**, select the file and confirm only if the browser contains no records you need to keep. Import replaces all existing local lots.
-4. Open the dashboard, infrastructure, economy and market/profitability screens. The sample includes two daily measurements and a separate full-cycle hypothetical sale scenario.
+4. Open the dashboard, individual weighings, infrastructure, economy and market/profitability screens. The sample includes two daily measurements and a separate full-cycle hypothetical sale scenario.
 
 ### Expected results (not field data)
 
@@ -20,6 +20,10 @@ AgroPrecision Open v0.5.3 is an early-stage poultry management prototype. This e
 | Mean daily gain / Ganancia diaria | 50 g |
 | Apparent feed conversion on net live biomass gain | 1.1 |
 | Mortality / Mortalidad | 0% |
+| Individual sample at day 9 / Pesajes individuales | 270, 300, 300, 330 g |
+| Sample mean / Media de muestra | 300 g |
+| Sample uniformity / Uniformidad ±10% | 100% |
+| Sample CV / Coeficiente de variación | 8.16% (rounded) |
 | Estimated live biomass / Biomasa viva | 3 kg |
 | Housing area / Área útil | 4 m² |
 | Observed density / Densidad | 2.5 birds/m² |

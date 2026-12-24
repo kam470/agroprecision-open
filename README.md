@@ -22,7 +22,7 @@ AgroPrecision Open brings poultry flock records, growth benchmarks, nutrition an
 
 The project aims to make agricultural management tools more accessible to small producers who may not have access to specialized proprietary software. It runs without a paid API or a backend account; farm records are stored locally in the browser and can be exported.
 
-**Development status:** early-stage prototype (v0.5.3), actively maintained. The public demo has been deployed and its calculations are covered by automated tests. External adoption and field validation have not yet been established. Mobile layout improvements remain in progress. Economic scenarios are not guarantees, and the application does not replace professional agricultural or veterinary advice.
+**Development status:** early-stage prototype (v0.5.4), actively maintained. The public demo has been deployed and its calculations are covered by automated tests. External adoption and field validation have not yet been established. Mobile layout improvements remain in progress. Economic scenarios are not guarantees, and the application does not replace professional agricultural or veterinary advice.
 
 ## Sobre el proyecto
 
@@ -123,9 +123,13 @@ El catálogo añade Sussex y Leghorn con fotografías independientes y referenci
 
 Nuevo sistema visual adaptable, navegación con iconos y menú móvil, y catálogo con búsqueda sin distinción de acentos, filtros por tipo/aptitud y asignación explícita de genética al lote. Los cálculos y el esquema de almacenamiento no cambian. El catálogo utiliza seis fotografías con atribución original: cinco razas distintas y una fotografía genérica de engorde. El flujo Prepare licensed breed photos genera WebP locales, redimensionados y sin metadatos, desde el manifiesto de fuentes verificadas; el catálogo usa la imagen local primero, con enlace y alternativa de carga original. Las imágenes conservan sus licencias individuales. Las líneas comerciales sin fotografía verificada mantienen tarjetas tipográficas y enlaces del fabricante. El flujo Browser UI checks utiliza Chromium para probar navegación, filtros, persistencia y adaptación móvil, y guarda capturas de escritorio y celular; no prueba una granja real ni certifica la aplicación.
 
+## Pesajes y uniformidad (v0.5.4)
+
+Muestras de pesos individuales por edad con media, mediana, rango, desviación estándar muestral, coeficiente de variación y porcentaje dentro de ±10% de la media. Se conservan por lote en la copia JSON v2 sin modificar el registro diario; exportación individual CSV, edición y eliminación. La muestra no puede superar las aves vivas registradas a esa edad. Los días incompletos se identifican, y no se aplican umbrales universales de aceptación. Nuevas pruebas de cálculo, validación y persistencia. Ajustes de tamaños intrínsecos en el catálogo móvil, pendientes de confirmar mediante CI.
+
 ## Roadmap propuesto
 
-1. Avicultura: piloto de campo, uniformidad y validación de sanidad e infraestructura; fotografías clínicas con licencias verificadas.
+1. Avicultura: piloto de campo, validación de pesajes y uniformidad, y validación de sanidad e infraestructura; fotografías clínicas con licencias verificadas.
 2. Validar los módulos de costos, registros ambientales y comparador de peso; nutrición con fuentes verificadas.
 3. Modelo de datos compartido para bovinos, porcinos y otras especies.
 4. Registros ambientales y sensores, integración con agricultura de precisión.

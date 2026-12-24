@@ -85,7 +85,18 @@
         "otherCosts": 20000,
         "sellingCosts": 10000,
         "otherIncome": 0
-      }
+      },
+      "weighings": [
+        {
+          "age": 9,
+          "weights": [
+            270,
+            300,
+            300,
+            330
+          ]
+        }
+      ]
     }
   ]
 }

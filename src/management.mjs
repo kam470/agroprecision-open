@@ -1,6 +1,7 @@
 import { summarize } from './metrics.mjs';
 import { validateFarmLot } from './farm.mjs';
 import { validateMarketLot } from './market.mjs';
+import { validateWeighings } from './uniformity.mjs';
 
 export const PHASES = Object.freeze({starter:'Iniciación',grower:'Crecimiento',finisher:'Finalización',other:'Otra'});
 export const CATEGORIES = Object.freeze({
@@ -43,6 +44,7 @@ export function validateState(state){
     summarize(lot.flock,lot.records);
     validateFarmLot(lot);
     validateMarketLot(lot);
+    validateWeighings(lot);
     const tids=new Set();
     for(const t of lot.transactions){validateTransaction(t);assert(!tids.has(t.id),'Movimiento duplicado.');tids.add(t.id);}
     const total=lot.transactions.reduce((n,t)=>n+t.amountCOP,0);

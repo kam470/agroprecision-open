@@ -43,7 +43,12 @@ try{
  assert.equal(await page.locator('[data-genetic-id=sussex] .assign-genetic').isDisabled(),true);
  await page.reload();await page.locator('#genetic-cards .genetic-card').first().waitFor();assert.equal(await page.locator('#genetic-select').inputValue(),'sussex');
  await page.locator('#load-photos').click();assert.equal(await page.locator('#genetic-cards img').count(),0);await page.locator('#load-photos').click();
- for(const target of ['dashboard','growth','daily-section','environment','nutrition','health','biosecurity','housing','economics','market','history-section','genetics']){
+ await page.locator('#sidebar a[href="#uniformity"]').click();
+ await page.locator('#weighing-form [name=age]').fill('7');await page.locator('#weighing-form [name=weights]').fill('180\n200\n220');
+ await page.locator('#weighing-save').click();assert.match(await page.locator('#uniformity-metrics').innerText(),/100\s*%/);
+ await page.reload();await page.locator('#weighing-history tr').first().waitFor();assert.equal(await page.locator('#weighing-history tr').count(),1);
+ await page.locator('#weighing-history button').filter({hasText:'Editar'}).click();await page.locator('#weighing-form [name=weights]').fill('190;210');await page.locator('#weighing-save').click();assert.equal(await page.locator('#weighing-history tr').count(),1);
+ for(const target of ['dashboard','growth','uniformity','daily-section','environment','nutrition','health','biosecurity','housing','economics','market','history-section','genetics']){
   await page.locator('#sidebar a[href="#'+target+'"]').click();await page.waitForFunction(t=>document.body.dataset.page===t,target);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desktop overflow: '+target);
  }
@@ -62,8 +67,12 @@ try{
  assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'),'false');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile market overflow');
  await page.locator('#menu-toggle').click();await page.locator('#sidebar a[href="#genetics"]').click();await page.waitForFunction(()=>document.body.dataset.page==='genetics');
- assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile genetics overflow');
+ const overflow=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&getComputedStyle(el).visibility!=='hidden';}).slice(0,20).map(el=>({tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:'svg',right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width}))}));
+ assert.ok(overflow.width<=overflow.viewport+2,'Mobile genetics overflow: '+JSON.stringify(overflow));
  await page.screenshot({path:'qa-output/genetics-mobile.png',fullPage:true});
+ await page.locator('#menu-toggle').click();await page.locator('#sidebar a[href="#uniformity"]').click();await page.waitForFunction(()=>document.body.dataset.page==='uniformity');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile uniformity overflow');
+ await page.screenshot({path:'qa-output/uniformity-mobile.png',fullPage:true});
  assert.deepEqual(errors,[],'Unexpected browser JavaScript errors');
  console.log('Browser smoke passed: all routes, catalog filters, assignment, persistence, local photo toggle, mobile menu and layout.');
 }finally{if(browser)await browser.close();server.kill();}

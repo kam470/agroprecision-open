@@ -2,6 +2,7 @@ import { summarize } from './metrics.mjs';
 import { initFarm, renderFarm } from './farm-ui.mjs';
 import { initMarket, renderMarket } from './market-ui.mjs';
 import { renderGrowth } from './growth.mjs';
+import { initUniformity, renderUniformity } from './uniformity-ui.mjs';
 import { genetic, referenceFor } from './catalog.mjs';
 import { initCatalog, syncCatalog, initNutrition } from './library-ui.mjs';
 import { PHASES, CATEGORIES, emptyState, validateState, migrateLegacy, addLot, updateLot, summarizeManagement, dailyCsv, ledgerCsv } from './management.mjs';
@@ -42,6 +43,7 @@ function clearForms(){$('daily').reset();$('transaction').reset();}
 function render(){
   const lot=active(),flock=lot?.flock??null;
   renderFarm(lot,!!storageError);
+  renderUniformity(lot,!!storageError);
   renderMarket(lot,!!storageError);
   syncCatalog(flock,!!storageError);
   $('lot-select').replaceChildren();
@@ -92,4 +94,4 @@ $('restore').onclick=()=>$('restore-file').click();
 $('restore-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>10*1024*1024)throw new Error('Copia mayor a 10 MB.');const raw=JSON.parse(await file.text());const restored=raw.schemaVersion===2?validateState(raw):migrateLegacy(raw);if(confirm('Esta copia contiene '+restored.lots.length+' lote(s). Reemplazará TODOS los datos actuales. ¿Ya guardaste una copia y deseas continuar?')){clearForms();commit(restored);status('Copia restaurada.');}}catch(err){status(err.message,true);}finally{e.target.value='';}};
 $('reset').onclick=()=>{const lot=active();if(lot&&confirm('¿Eliminar definitivamente el lote '+lot.flock.name+' y sus registros? Exporta una copia antes de hacerlo.'))attempt(()=>{const lots=state.lots.filter(l=>l.id!==lot.id);clearForms();commit({...state,lots,activeId:lots[0]?.id??null});status('Lote eliminado.');});};
 initCatalog(id=>attempt(()=>{const lot=active();if(!lot)return;changeLot({flock:{...lot.flock,geneticId:genetic(id)?.id??'',referenceId:referenceFor(id)}});status('Identidad genética del lote actualizada.');}));
-initNutrition();initFarm({active,changeLot,status,blocked:()=>!!storageError,production:lot=>summarize(lot.flock,lot.records)});initMarket({active,changeLot,status,blocked:()=>!!storageError,production:lot=>summarize(lot.flock,lot.records)});render();if(storageError)status(storageError,true);
+initUniformity({active,changeLot,status,download,blocked:()=>!!storageError});initNutrition();initFarm({active,changeLot,status,blocked:()=>!!storageError,production:lot=>summarize(lot.flock,lot.records)});initMarket({active,changeLot,status,blocked:()=>!!storageError,production:lot=>summarize(lot.flock,lot.records)});render();if(storageError)status(storageError,true);

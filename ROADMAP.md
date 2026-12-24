@@ -6,6 +6,7 @@ This is a proposed plan, not a promise of delivery. The project is in early-stag
 |---|---|---|
 | P0 | Reliability on mobile | Fix known genetics horizontal overflow; pass browser checks at desktop and mobile widths; inspect captures |
 | P0 | Reproducible evaluation | Maintain synthetic sample, expected results, calculation tests, and a public demo |
+| P1 | Validate individual weighings | Confirm sample uniformity and CV against independently computed results; assess usability in real weighing sessions |
 | P1 | Field pilot | Record a real flock with permission; distinguish measured data from assumptions; compare indicators with independently checked calculations |
 | P1 | Market reliability | Retain source dates and product presentations; handle missing data; test annex-format changes and stale-data behavior |
 | P1 | Nutritional decision support | Verify ingredient sources and units, document constraints and limitations, test infeasible cases before releasing a least-cost solver |
