@@ -1,72 +1,72 @@
 {
-  "periodStart": "2026-12-12",
-  "periodEnd": "2026-12-18",
+  "periodStart": "2026-12-19",
+  "periodEnd": "2026-12-24",
   "source": "DANE–SIPSA · anexo semanal (extracción automática)",
-  "sourceUrl": "https://www.dane.gov.co/files/operaciones/SIPSA/anex-SIPSASemanal-12dic18dic-2026.xlsx",
+  "sourceUrl": "https://www.dane.gov.co/files/operaciones/SIPSA/anex-SIPSASemanal-19dic24dic-2026.xlsx",
   "officialUrl": "https://www.dane.gov.co/index.php/estadisticas-por-tema/agropecuario/sistema-de-informacion-de-precios-sipsa/mayoristas-boletin-semanal-1/boletin-mayorista-semanal-2026",
   "rows": [
     {
       "channel": "fresh",
       "place": "Armenia, Mercar",
-      "mean": 18000.0,
-      "min": 18000.0,
-      "max": 18000.0
+      "mean": 17000.0,
+      "min": 17000.0,
+      "max": 17000.0
     },
     {
       "channel": "fresh",
       "place": "Bogotá, D.C., Carnes barrio María Paz",
-      "mean": 12500.0,
+      "mean": 13167.0,
       "min": 12000.0,
-      "max": 13000.0
+      "max": 14000.0
     },
     {
       "channel": "fresh",
       "place": "Bogotá, D.C., Frigorífico Ble Ltda.",
-      "mean": 14650.0,
-      "min": 14000.0,
-      "max": 15000.0
-    },
-    {
-      "channel": "fresh",
-      "place": "Bogotá, D.C., Frigorífico Guadalupe",
-      "mean": 12775.0,
-      "min": 12500.0,
-      "max": 13000.0
-    },
-    {
-      "channel": "fresh",
-      "place": "Bogotá, D.C., Paloquemao",
-      "mean": 14825.0,
+      "mean": 14700.0,
       "min": 14500.0,
       "max": 15000.0
     },
     {
       "channel": "fresh",
+      "place": "Bogotá, D.C., Frigorífico Guadalupe",
+      "mean": 13375.0,
+      "min": 13000.0,
+      "max": 14000.0
+    },
+    {
+      "channel": "fresh",
+      "place": "Bogotá, D.C., Paloquemao",
+      "mean": 14375.0,
+      "min": 14000.0,
+      "max": 15000.0
+    },
+    {
+      "channel": "fresh",
       "place": "Bogotá, D.C., Plaza Las Flores",
-      "mean": 11250.0,
-      "min": 10000.0,
-      "max": 12000.0
+      "mean": 12250.0,
+      "min": 12000.0,
+      "max": 13000.0
     },
     {
       "channel": "fresh",
       "place": "Cúcuta, Cenabastos",
-      "mean": 11167.0,
+      "mean": 11133.0,
       "min": 10700.0,
       "max": 11500.0
     },
     {
       "channel": "fresh",
       "place": "Ibagué, Plaza La 21",
-      "mean": 11000.0,
-      "min": 10800.0,
-      "max": 11200.0
+      "mean": 11133.0,
+      "min": 11000.0,
+      "max": 11400.0
     },
     {
       "channel": "fresh",
       "place": "Palmira (Valle del Cauca)",
-      "mean": 11300.0,
-      "min": 11200.0,
-      "max": 11600.0
+      "mean": 11100.0,
+      "min": 11000.0,
+      "max": 11200.0
     },
     {
       "channel": "fresh",
@@ -78,51 +78,51 @@
     {
       "channel": "fresh",
       "place": "Sincelejo, Nuevo Mercado",
-      "mean": 11475.0,
+      "mean": 11575.0,
       "min": 11000.0,
-      "max": 11800.0
+      "max": 12000.0
     },
     {
       "channel": "fresh",
       "place": "Tuluá (Valle del Cauca)",
-      "mean": 16200.0,
-      "min": 16000.0,
-      "max": 16400.0
+      "mean": 17000.0,
+      "min": 17000.0,
+      "max": 17000.0
     },
     {
       "channel": "fresh",
       "place": "Villavicencio, CAV",
-      "mean": 10600.0,
-      "min": 10000.0,
+      "mean": 10750.0,
+      "min": 10200.0,
       "max": 11400.0
     },
     {
       "channel": "frozen",
       "place": "Barranquilla, Barranquillita",
-      "mean": 9167.0,
-      "min": 9100.0,
-      "max": 9200.0
+      "mean": 9233.0,
+      "min": 9200.0,
+      "max": 9300.0
     },
     {
       "channel": "frozen",
       "place": "Barranquilla, Granabastos",
-      "mean": 9350.0,
-      "min": 9300.0,
-      "max": 9400.0
+      "mean": 9500.0,
+      "min": 9500.0,
+      "max": 9500.0
     },
     {
       "channel": "frozen",
       "place": "Cali, Galería Alameda",
-      "mean": 11400.0,
-      "min": 11200.0,
-      "max": 11600.0
+      "mean": 11667.0,
+      "min": 11400.0,
+      "max": 12000.0
     },
     {
       "channel": "frozen",
       "place": "Cali, Santa Elena",
-      "mean": 11150.0,
-      "min": 11000.0,
-      "max": 11400.0
+      "mean": 11400.0,
+      "min": 11200.0,
+      "max": 11600.0
     },
     {
       "channel": "frozen",
@@ -141,30 +141,30 @@
     {
       "channel": "frozen",
       "place": "Medellín, Plaza Minorista \"José María Villa\"",
-      "mean": 14700.0,
+      "mean": 14775.0,
       "min": 14500.0,
       "max": 15000.0
     },
     {
       "channel": "frozen",
       "place": "Montería, Mercado del Sur",
-      "mean": 9350.0,
-      "min": 8900.0,
+      "mean": 9600.0,
+      "min": 9500.0,
       "max": 9800.0
     },
     {
       "channel": "frozen",
       "place": "Popayán, Plaza de mercado del barrio Bolívar",
-      "mean": 11867.0,
-      "min": 11600.0,
-      "max": 12000.0
+      "mean": 12133.0,
+      "min": 12000.0,
+      "max": 12400.0
     },
     {
       "channel": "frozen",
       "place": "Santa Marta (Magdalena)",
-      "mean": 9675.0,
+      "mean": 9725.0,
       "min": 8800.0,
-      "max": 11000.0
+      "max": 11200.0
     },
     {
       "channel": "frozen",
